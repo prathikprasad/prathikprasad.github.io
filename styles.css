@@ -198,6 +198,7 @@ main { overflow: hidden; }
   align-self: start;
   margin-top: 18.91px;
 }
+.hero-portrait.hero-sticker { display: none; } /* Pearl-only (see theme rules); 2 classes so the mobile .hero-portrait rule can't show it */
 
 .logo-strip {
   height: 80px;
@@ -1544,4 +1545,387 @@ a.card:active { opacity: .7; }
   .font-derivations,
   .font-decision { grid-template-columns: 1fr; }
   .font-tester { min-height: 220px; }
+}
+
+/* Hero photo: exactly as tall as the two text boxes beside it (wider screens; phones stack them).
+   height: 0 stops the photo from making the row taller, min-height then fills the row,
+   and the aspect ratio gives the width. */
+@media (min-width: 621px) {
+  .hero {
+    min-height: 0; /* the old min-height only reserved room for a fixed 340px photo */
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) var(--hero-photo-w, 229.18px); /* width set by script.js */
+  }
+  .hero-portrait {
+    align-self: stretch;
+    justify-self: end;
+    width: auto;
+    height: 0;
+    min-height: calc(100% - 25px); /* the boxes sit inside .hero-copy's 10px top + 15px bottom padding */
+    margin-top: 10px;
+    aspect-ratio: 687 / 1020;
+  }
+}
+@media (min-width: 621px) and (max-width: 980px) {
+  .hero-portrait { min-height: 100%; margin-top: 0; } /* .hero-copy has no padding at this size */
+}
+
+/* ---------- Theme orb ----------
+   The "P" next to the name. Clicking it toggles the Pearl theme site-wide (script.js).
+   Original: a plain black circle to match the rest of the site; Pearl restyles it below. */
+.theme-orb {
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 10px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+.theme-orb:hover { opacity: .8; }
+.theme-orb:active { opacity: .7; }
+/* The name takes the free space so the nav stays right-aligned; no top padding so it centres on the orb */
+.theme-orb + .brand { margin-right: auto; padding-top: 0; }
+
+/* =========================================================
+   Glass skin. <html data-theme="pearl"> turns it on;
+   no attribute = the original design. The skin rules below only
+   read --p-* tokens, so another theme is just another token block.
+   Layout and breakpoints always come from the rules above.
+   ========================================================= */
+
+/* Pearl: see-through pastel Aero with retro Vista gloss */
+[data-theme="pearl"] {
+  --p-bg: #e6f2fb;
+  /* Pastel aurora + faint light rays + two soft bubbles, so the glass has colour to show through */
+  --p-wallpaper:
+    radial-gradient(circle at 88% 72%, rgba(255, 255, 255, .7) 0 1.2%, rgba(255, 255, 255, .18) 2.6%, transparent 3.2%),
+    radial-gradient(circle at 9% 38%, rgba(255, 255, 255, .6) 0 .8%, rgba(255, 255, 255, .15) 1.8%, transparent 2.3%),
+    repeating-conic-gradient(from 210deg at 80% 0%, transparent 0 8deg, rgba(255, 255, 255, .22) 10deg, transparent 13deg 21deg),
+    radial-gradient(50% 42% at 85% 8%, rgba(110, 195, 255, .55), transparent 70%),
+    radial-gradient(45% 40% at 8% 92%, rgba(120, 175, 255, .45), transparent 70%),
+    radial-gradient(40% 35% at 30% 30%, rgba(200, 180, 255, .35), transparent 70%),
+    radial-gradient(35% 30% at 70% 65%, rgba(140, 220, 255, .35), transparent 70%),
+    linear-gradient(180deg, #dcefff 0%, #f1f9ff 55%, #e0edfc 100%);
+  --p-edge: rgba(60, 110, 160, .3);
+  --p-pane: rgba(255, 255, 255, .38);
+  --p-pane-alt: rgba(236, 246, 255, .28);
+  --p-line: rgba(120, 170, 210, .45);
+  --p-text: #142230;
+  --p-soft: #3d5063;
+  --p-heading: #16365a;
+  --p-heading-glow: 0 1px 0 rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .8);
+  --p-accent: #0d4f96; /* deep enough for WCAG AA (4.5:1) even over the bluest wallpaper spot */
+  /* Retro gloss: the hard colour stop at 50% */
+  --p-btn: linear-gradient(rgba(255, 255, 255, .95) 0, rgba(243, 249, 254, .9) 49%, rgba(220, 236, 250, .9) 50%, rgba(236, 246, 253, .95) 100%);
+  --p-btn-hover: linear-gradient(#f2fbff 0, #ddf2ff 49%, #bfe5fb 50%, #d8f0ff 100%);
+  --p-btn-pressed: linear-gradient(#e2f3fc 0, #c4e5f6 49%, #98d1ef 50%, #b8e0f5 100%);
+  --p-btn-edge: rgba(90, 130, 170, .55);
+  --p-btn-edge-hover: #3c8fd0;
+  --p-glow: 0 0 0 1px rgba(90, 170, 230, .8), 0 0 22px rgba(120, 200, 255, .75);
+  --p-shadow: 0 10px 28px rgba(30, 80, 130, .16);
+  --p-blur: blur(10px) saturate(1.7);
+  --p-r: 14px;
+  --p-r-inner: 9px;
+  --p-bar: rgba(255, 255, 255, .42);
+  --p-bar-sheen: linear-gradient(rgba(255, 255, 255, .65), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, 0) 51%);
+  --p-bar-edge: rgba(60, 110, 160, .3);
+  --p-bar-text: #16365a;
+  --p-bar-text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+  --p-bar-icon: none;
+  --p-menu: rgba(255, 255, 255, .97);
+  --p-strip: rgba(255, 255, 255, .45);
+  --p-orb: radial-gradient(circle at 50% 38%, #7fd0ff 0, #2f8ee0 45%, #0d4f9e 85%, #083a78 100%);
+  --p-panel-border: 5px solid rgba(255, 255, 255, .4);
+  --p-panel-shadow: 0 0 0 1px rgba(60, 110, 160, .3), inset 0 0 0 1px rgba(120, 170, 210, .45), 0 10px 28px rgba(30, 80, 130, .16);
+  --sand: rgba(255, 255, 255, .5);
+  --white: rgba(255, 255, 255, .7);
+}
+
+/* ---------- Shared skin rules ---------- */
+[data-theme] {
+  --shark: #1a2633;
+  --mine: #2c3e50;
+  --p-btn-r: 8px;
+  /* One surface for every block: faint Vista streaks + top highlight over a frosted pane */
+  --p-block-bg:
+    linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, .22) 24%, rgba(255, 255, 255, .05) 31%, transparent 34%, transparent 60%, rgba(255, 255, 255, .14) 62%, transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .45) 0, rgba(255, 255, 255, 0) 26px),
+    linear-gradient(180deg, var(--p-pane-alt), var(--p-pane) 140px);
+}
+[data-theme] body {
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+}
+/* Wallpaper on its own layer. Default (reduced motion / no scroll timelines): fixed to the screen. */
+[data-theme] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--p-wallpaper);
+  pointer-events: none;
+}
+/* Parallax: the wallpaper moves at 30% of scroll speed on every page, whatever its length.
+   Page height H = S + 100vh (S = scroll distance). The layer is 30% of H + 70vh = 0.3S + 100vh tall,
+   scrolls with the page, and slides down 0.7 x scrollY: (100% - 100vh) * 7/3 = 0.7S at the end,
+   so its bottom lands exactly on the page bottom and never adds scroll height. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* flow-root keeps the last box's bottom margin inside body, so the layer reaches the page bottom */
+    [data-theme] body { position: relative; display: flow-root; }
+    [data-theme] body::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(30% + 70vh);
+      min-height: 100vh;
+      animation: p-parallax linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes p-parallax {
+  to { translate: 0 calc((100% - 100vh) * 7 / 3); }
+}
+
+/* ---------- Blocks ----------
+   Every box that is visible in Original gets the same glass block: a see-through rim,
+   a dark outer and light inner line, a soft shadow and the frosted pane.
+   Containers that are invisible in Original stay invisible. */
+[data-theme] :is(
+  .hero-title-box, .hero-text-box, .card, .section-heading, .contact,
+  .case-panel, .case-intro, .city-story-panel, .persona-panel, .principle-card, .pipeline-card,
+  .metric-card, .case-meta-grid > div, .case-figure, .case-poster, .case-embed,
+  .font-meta > div, .font-source-card, .font-decision, .font-comparison-row,
+  .derivation-row, .font-equation, .weight-viewer, .font-tester
+) {
+  border: var(--p-panel-border);
+  border-radius: var(--p-r);
+  background-color: transparent;
+  background-image: var(--p-block-bg);
+  background-clip: padding-box;
+  box-shadow: var(--p-panel-shadow);
+  -webkit-backdrop-filter: var(--p-blur);
+  backdrop-filter: var(--p-blur);
+}
+/* White-on-white wrappers in Original: no block in Pearl either */
+[data-theme] :is(.case-section, .metric-section) { background: transparent; }
+[data-theme] .case-panel.result-panel {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Cards: the shared block, plus a glow and lift on hover because they are links */
+[data-theme] .card {
+  color: var(--p-text);
+  transition: box-shadow .2s ease, translate .2s ease;
+}
+[data-theme] a.card:is(:hover, :active) { opacity: 1; }
+[data-theme] a.card:is(:hover, :focus-visible) {
+  box-shadow: var(--p-panel-shadow), var(--p-glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme] a.card:hover { translate: 0 -2px; }
+}
+[data-theme] .card-media {
+  background: #fff;
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r-inner);
+}
+[data-theme] .card :is(h2, h3) { color: var(--p-heading); }
+[data-theme] .card .desc { font-style: normal; color: var(--p-soft); }
+[data-theme] .tag {
+  color: #243a50;
+  background: linear-gradient(rgba(255, 255, 255, .9) 0, rgba(240, 248, 255, .75) 49%, rgba(215, 235, 252, .7) 50%, rgba(232, 244, 255, .8) 100%);
+  border: 1px solid rgba(110, 160, 205, .45);
+  border-radius: 999px;
+}
+[data-theme] .card-media.wip::before {
+  color: #4a3800;
+  background: linear-gradient(#fff8d0, #ffe27a);
+  border: 1px solid #d9b13a;
+  border-radius: 4px;
+}
+
+/* ---------- Buttons ----------
+   One glossy button everywhere: nav links, LinkedIn, filter tabs, weight tabs, reset, case-study links.
+   Hover/focus = light blue; selected = pressed blue. */
+[data-theme] :is(.nav-pill, .linkedin, .tab, .weight-tab, .font-reset, .case-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 38px;
+  height: auto;
+  padding: 0 16px;
+  opacity: 1;
+  color: var(--p-text);
+  font-size: .9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  background: var(--p-btn);
+  border: 1px solid var(--p-btn-edge);
+  border-radius: var(--p-btn-r);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85);
+}
+[data-theme] :is(.nav-pill, .linkedin, .tab, .weight-tab, .font-reset, .case-link):is(:hover, :focus-visible) {
+  background: var(--p-btn-hover);
+  border-color: var(--p-btn-edge-hover);
+}
+[data-theme] :is(.nav-pill.active, .tab[aria-pressed="true"], .weight-tab[aria-pressed="true"]) {
+  background: var(--p-btn-pressed);
+  border-color: var(--p-btn-edge-hover);
+  box-shadow: inset 0 1px 2px rgba(20, 70, 120, .22);
+}
+[data-theme] .linkedin img { width: 78px; height: 20px; }
+[data-theme] .font-tester-controls select {
+  border: 1px solid var(--p-btn-edge);
+  border-radius: var(--p-btn-r);
+  background: var(--p-btn);
+  color: var(--p-text);
+}
+
+/* ---------- Header ---------- */
+[data-theme] .site-header {
+  background: var(--p-bar);
+  background-image: var(--p-bar-sheen);
+  -webkit-backdrop-filter: var(--p-blur);
+  backdrop-filter: var(--p-blur);
+  border-bottom: 1px solid var(--p-bar-edge);
+  box-shadow: 0 2px 12px rgba(30, 70, 110, .12);
+}
+[data-theme] .brand {
+  color: var(--p-bar-text);
+  text-shadow: var(--p-bar-text-shadow);
+}
+[data-theme] .nav { height: auto; align-self: center; gap: 8px; }
+[data-theme] .linkedin { margin-left: 0; padding: 0 12px; }
+[data-theme] .menu-toggle img { filter: var(--p-bar-icon); }
+/* Theme orb in Pearl: Vista start-orb blue with top gloss, bottom glow and a glass ring */
+[data-theme] .theme-orb {
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 16%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .3) 68%, transparent 71%),
+    radial-gradient(ellipse 62% 34% at 50% 96%, rgba(170, 240, 255, .9), transparent 72%),
+    var(--p-orb);
+  border: 1px solid rgba(10, 50, 100, .55);
+  color: #fff;
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    0 0 0 2px rgba(255, 255, 255, .65),
+    0 2px 10px rgba(40, 130, 220, .45);
+  text-shadow: 0 1px 2px rgba(0, 30, 70, .75), 0 0 8px rgba(160, 230, 255, .8);
+}
+[data-theme] .theme-orb:is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    0 0 0 2px rgba(255, 255, 255, .8),
+    0 0 16px rgba(80, 180, 255, .85);
+}
+
+/* ---------- Text and small pieces ---------- */
+[data-theme] .eyebrow { color: var(--p-accent); }
+[data-theme] .hero h1 { color: var(--p-heading); text-shadow: var(--p-heading-glow); }
+[data-theme] .hero-role { color: var(--p-soft); }
+[data-theme] .hero-text-box p { color: var(--p-text); }
+/* Portrait: Pearl swaps the photo for the cut-out sticker (white border baked into the image) */
+[data-theme] .hero-portrait:not(.hero-sticker) { display: none; }
+/* Same box as the Original photo; the sticker file is that photo plus 66px padding per side
+   (819x1152 vs 687x1020), so scaling by 819/687 puts you at the exact same size and position
+   and lets the white border spill just outside the box. */
+[data-theme] .hero-sticker {
+  display: block;
+  aspect-ratio: 687 / 1020;
+  object-fit: contain;
+  scale: calc(819 / 687);
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 6px 10px rgba(30, 70, 110, .25));
+}
+[data-theme] .logo-strip {
+  background: var(--p-strip);
+  -webkit-backdrop-filter: var(--p-blur);
+  backdrop-filter: var(--p-blur);
+  border-block: 1px solid var(--p-edge);
+}
+[data-theme] .section-heading h2 { color: var(--p-heading); text-shadow: var(--p-heading-glow); }
+[data-theme] .section-heading p { color: var(--p-soft); }
+[data-theme] .contact h2 { color: var(--p-heading); text-shadow: var(--p-heading-glow); }
+[data-theme] .contact a { color: var(--p-accent); }
+[data-theme] .contact a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+[data-theme] .case-study :is(h1, h2) { color: var(--p-heading); }
+[data-theme] .case-copy a { color: var(--p-accent); }
+/* Step and principle numbers: glossy pane in a see-through rim, with a dark outer and light inner line */
+[data-theme] :is(.pipeline-card span, .principle-icon) {
+  border: 5px solid rgba(255, 255, 255, .45);
+  background-color: var(--p-pane);
+  background-image: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .15) 50%, transparent 51%);
+  background-clip: padding-box;
+  box-shadow: 0 0 0 1px var(--p-edge), inset 0 0 0 1px var(--p-line), 0 4px 12px rgba(30, 80, 130, .15);
+  -webkit-backdrop-filter: var(--p-blur);
+  backdrop-filter: var(--p-blur);
+  color: var(--p-heading);
+  text-shadow: var(--p-heading-glow);
+}
+
+@media (max-width: 620px) {
+  [data-theme] .nav {
+    gap: 6px;
+    padding: 10px;
+    border-radius: var(--p-r);
+    background: var(--p-menu);
+    border: 1px solid var(--p-bar-edge);
+    box-shadow: var(--p-shadow);
+  }
+  [data-theme] .nav-pill { width: 100%; justify-content: flex-start; }
+  [data-theme] .linkedin { align-self: flex-start; }
+  [data-theme] .menu-toggle {
+    background: var(--p-btn);
+    border: 1px solid var(--p-btn-edge);
+    border-radius: var(--p-btn-r);
+  }
+  [data-theme] .menu-toggle[aria-expanded="true"] {
+    background: var(--p-btn-pressed);
+    border-color: var(--p-btn-edge-hover);
+  }
+}
+
+/* ---------- About page timeline box ---------- */
+.timeline-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.timeline-panel h2 {
+  margin: 0;
+  color: var(--black);
+  font-size: 1.25rem;
+  line-height: 2.125rem;
+  font-weight: 400;
+}
+.timeline-panel,
+[data-theme] .case-panel.timeline-panel {
+  background: rgba(255, 255, 255, .55);
+}
+/* Original: white box on white page needs an edge; Pearl keeps its glass rim */
+.timeline-panel {
+  border: 5px solid var(--sand);
 }

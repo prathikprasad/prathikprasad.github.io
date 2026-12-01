@@ -20,17 +20,22 @@
   <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply the saved theme before first paint so there is no flash of the other one.
+    try { if (localStorage.getItem('theme') === 'pearl') document.documentElement.dataset.theme = 'pearl'; } catch {}
+  </script>
 </head>
-<body>
+<body id="top">
   <div class="cursor-wrapper" aria-hidden="true">
     <div class="cursor"></div>
   </div>
 
   <header class="site-header">
+    <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
     <a class="brand" href="#top" aria-label="Prathik Prasad home">Prathik Prasad</a>
     <nav class="nav" id="primaryNav" aria-label="Primary">
       <a class="nav-pill active" href="#work">Work</a>
-      <a class="nav-pill muted" href="#about">About</a>
+      <a class="nav-pill muted" href="about/">About</a>
       <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
         <img src="assets/linkedin.svg" alt="" />
       </a>
@@ -40,7 +45,7 @@
     </button>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero" aria-label="Intro">
       <div class="hero-copy">
         <div class="hero-title-box">
@@ -53,6 +58,8 @@
         </div>
       </div>
       <img class="hero-portrait" src="assets/portrait.webp" alt="Portrait of Prathik Prasad" width="687" height="1020" />
+      <!-- Pearl theme shows this cut-out sticker instead (styles.css swaps them) -->
+      <img class="hero-portrait hero-sticker" src="assets/portrait-sticker.webp" alt="Portrait of Prathik Prasad" width="819" height="1152" />
     </section>
 
     <section class="logo-strip" aria-label="Featured organizations">

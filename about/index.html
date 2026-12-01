@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Prathik Prasad</title>
+  <meta name="description" content="Prathik is a HCI XR Researcher &amp; Designer based in Germany." />
+  <meta property="og:title" content="About Prathik Prasad" />
+  <meta property="og:description" content="Prathik is a HCI XR Researcher &amp; Designer based in Germany." />
+  <meta property="og:image" content="https://prathikprasad.github.io/assets/og-preview.png" />
+  <meta property="og:type" content="profile" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="../assets/favicon.png" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>
+    // Apply the saved theme before first paint so there is no flash of the other one.
+    try { if (localStorage.getItem('theme') === 'pearl') document.documentElement.dataset.theme = 'pearl'; } catch {}
+  </script>
+</head>
+<body class="project-page">
+  <div class="cursor-wrapper" aria-hidden="true"><div class="cursor"></div></div>
+
+  <header class="site-header">
+    <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
+    <a class="brand" href="../index.html" aria-label="Prathik Prasad home">Prathik Prasad</a>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <a class="nav-pill muted" href="../index.html#work">Work</a>
+      <a class="nav-pill active" href="./" aria-current="page">About</a>
+      <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><img src="../assets/linkedin.svg" alt="" /></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu"><img src="../assets/menu-icon.png" alt="" /></button>
+  </header>
+
+  <main id="top" class="case-study">
+    <section class="case-panel case-hero">
+      <h1>Hello there! I'm Prathik</h1>
+      <p>Based in Germany, originally from Bangalore, India.<br />I love food, from Indian to Italian.</p>
+    </section>
+
+    <section class="case-panel timeline-panel" aria-label="Work Experience and Education">
+      <h2>Work Experience</h2>
+      <!-- ponytail: global img rule (max-width:100%; height:auto) scales it down, never crops -->
+      <img src="../assets/about/timeline.webp" width="2000" height="663"
+        alt="Timeline 2017 to 2027. Work: Werkstudent, Product Management at Siemens Healthineers, Forchheim (October 2022 to August 2024); Praktikant, UX/UI Design and Creative Technologist at BMW Group Design, Munich (September 2024 to February 2025); Werkstudent, AR and VR Designer at Everllence, Augsburg (May 2025 to March 2026); Werkstudent, Visual Media at Siemens Healthineers, Forchheim (October 2026 to September 2027). Education: Bachelor of Engineering, Electronics and Communication, Bangalore Institute of Technology, affiliated to Visvesvaraya Technological University (August 2017 to July 2021); Master of Science, Artificial Intelligence, Friedrich-Alexander-Universität Erlangen-Nürnberg (October 2021 to March 2025), with the master project Exergames – Virtual Reality Hand Rehabilitation, the master thesis Evaluation of AR Tool Assembly Guidance Visualisations and the research project Evaluation of Handsfree Selection Techniques for AR UIs at the Human-Centered Computing and Extended Reality lab; Master of Arts, Interactive Media Systems (Mixed Reality), Technische Hochschule Augsburg (March 2025 to September 2027)." />
+      <h2>Education</h2>
+    </section>
+
+    <section class="contact project-contact" id="about" aria-label="Contact">
+      <h2>Want to work together?</h2>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:prathikp.prasad@gmail.com?subject=Contact%20via%20Portfolio">prathikp.prasad@gmail.com</a>
+    </section>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>

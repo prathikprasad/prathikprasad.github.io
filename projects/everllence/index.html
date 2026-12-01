@@ -16,6 +16,10 @@
   <link rel="shortcut icon" href="../../assets/favicon.png" type="image/x-icon" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    // Apply the saved theme before first paint so there is no flash of the other one.
+    try { if (localStorage.getItem('theme') === 'pearl') document.documentElement.dataset.theme = 'pearl'; } catch {}
+  </script>
 </head>
 <body class="project-page">
   <div class="cursor-wrapper" aria-hidden="true">
@@ -23,10 +27,11 @@
   </div>
 
   <header class="site-header">
+    <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
     <a class="brand" href="../../index.html" aria-label="Prathik Prasad home">Prathik Prasad</a>
     <nav class="nav" id="primaryNav" aria-label="Primary">
       <a class="nav-pill active" href="../../index.html#work">Work</a>
-      <a class="nav-pill muted" href="../../index.html#about">About</a>
+      <a class="nav-pill muted" href="../../about/">About</a>
       <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
         <img src="../../assets/linkedin.svg" alt="" />
       </a>

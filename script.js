@@ -169,6 +169,42 @@ if (projectGrid) {
   });
 }
 
+// Theme orb: the "P" next to the name toggles the Pearl theme (<html data-theme="pearl">, see styles.css).
+// The choice is saved, and each page's <head> applies it before first paint.
+const themeOrb = document.querySelector('.theme-orb');
+if (themeOrb) {
+  const root = document.documentElement;
+  const isPearl = () => root.dataset.theme === 'pearl';
+  themeOrb.setAttribute('aria-pressed', String(isPearl()));
+  themeOrb.addEventListener('click', () => {
+    if (isPearl()) delete root.dataset.theme;
+    else root.dataset.theme = 'pearl';
+    try { localStorage.setItem('theme', isPearl() ? 'pearl' : 'original'); } catch {}
+    themeOrb.setAttribute('aria-pressed', String(isPearl()));
+  });
+}
+
+// Hero photo: CSS makes it exactly as tall as the two text boxes beside it; this sizes its column
+// to the width that height needs (it depends on how the text wraps, so CSS alone can't know it).
+// A ResizeObserver also catches font loading, window resizes and theme switches.
+const hero = document.querySelector('.hero');
+const heroTitle = document.querySelector('.hero-title-box');
+const heroText = document.querySelector('.hero-text-box');
+if (hero && heroTitle && heroText) {
+  const sideBySide = window.matchMedia('(min-width: 621px)');
+  const fitHeroPhoto = () => {
+    if (!sideBySide.matches) return hero.style.removeProperty('--hero-photo-w');
+    const height = heroText.getBoundingClientRect().bottom - heroTitle.getBoundingClientRect().top;
+    const width = Math.ceil(height * 687 / 1020); // portrait.webp aspect ratio
+    // ponytail: skip sub-pixel changes so a line re-wrapping can't make the observer ping-pong
+    if (Math.abs(width - parseFloat(hero.style.getPropertyValue('--hero-photo-w') || 0)) > 1) {
+      hero.style.setProperty('--hero-photo-w', `${width}px`);
+    }
+  };
+  new ResizeObserver(fitHeroPhoto).observe(document.querySelector('.hero-copy'));
+  sideBySide.addEventListener('change', fitHeroPhoto);
+}
+
 const marqueeToggle = document.querySelector('.marquee-toggle');
 if (marqueeToggle) {
   marqueeToggle.addEventListener('click', () => {
