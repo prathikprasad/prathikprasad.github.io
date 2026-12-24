@@ -148,9 +148,9 @@
     <section class="case-section">
       <div class="case-copy">
         <h2>Building &amp; Testing: <strong>Optimizing the Polygon Pipeline</strong></h2>
-        <p>Prototyping a zero-to-one AR product is as much a technical challenge as it is a design one. As I built out the first functional iterations, we immediately ran into performance bottlenecks. The raw CAD files provided by the engineering teams for the Electrolyzer and RG Compressor were massively complex, resulting in load times exceeding [INSERT METRIC: e.g., 45.0 seconds] on standard 4G connections.</p>
+        <p>Prototyping a zero-to-one AR product is as much a technical challenge as it is a design one. As I built out the first functional iterations, we immediately ran into performance bottlenecks. The raw CAD files provided by the engineering teams for the Electrolyzer and RG Compressor were massively complex, resulting in long load times on standard 4G connections.</p>
         <p>I initiated a rigorous cycle of model optimization and user testing. We established a pipeline to decimate the 3D meshes, bake lighting into textures, and compress the assets without losing the critical visual fidelity that industrial models demand. We tested these optimized models weekly with actual museum visitors, observing their body language and interaction patterns.</p>
-        <p>The quantitative test results guided our iteration. We discovered that if the AR experience didn't load and anchor within [INSERT METRIC: e.g., 4.5 seconds], users would assume it was broken and close their browser. By refining the open-source viewer and implementing progressive loading, we brought the average initialization time down significantly. We also refined the AR anchoring mechanics, adding visual guides to help users find flat surfaces to place the models.</p>
+        <p>The quantitative test results guided our iteration. We discovered that if the AR experience didn't load and anchor quickly, users would assume it was broken and close their browser. By refining the open-source viewer and implementing progressive loading, we brought the average initialization time down significantly. We also refined the AR anchoring mechanics, adding visual guides to help users find flat surfaces to place the models.</p>
       </div>
     </section>
 
