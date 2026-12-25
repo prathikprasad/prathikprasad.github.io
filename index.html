@@ -4,15 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="FyGhb6G73yw9T1u-5WGE7qo_USx07-1DDXZ25mGXecs" />
-  <title>Prathik Prasad's Portfolio</title>
-  <meta name="description" content="Prathik is a HCI XR Researcher &amp; Designer based in Germany." />
-  <meta property="og:title" content="Prathik Prasad's Portfolio" />
-  <meta property="og:description" content="Prathik is a HCI XR Researcher &amp; Designer based in Germany." />
+  <title>Prathik Prasad, XR Experience Designer for Healthcare</title>
+  <meta name="description" content="XR experience designer in Germany. AR guidance for the operating room and hands-free gaze interaction, designed, prototyped and tested." />
+  <meta property="og:title" content="Prathik Prasad, XR Experience Designer for Healthcare" />
+  <meta property="og:description" content="XR experience designer in Germany. AR guidance for the operating room and hands-free gaze interaction, designed, prototyped and tested." />
   <meta property="og:image" content="https://prathikprasad.github.io/assets/og-preview.png" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:title" content="Prathik Prasad's Portfolio" />
-  <meta name="twitter:description" content="Prathik is a HCI XR Researcher &amp; Designer based in Germany." />
-  <meta name="twitter:image" content="https://prathikprasad.github.io/assets/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,9 +23,7 @@
   </script>
 </head>
 <body id="top">
-  <div class="cursor-wrapper" aria-hidden="true">
-    <div class="cursor"></div>
-  </div>
+  <div class="cursor-wrapper" aria-hidden="true"><div class="cursor"></div></div>
 
   <header class="site-header">
     <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
@@ -36,13 +31,9 @@
     <nav class="nav" id="primaryNav" aria-label="Primary">
       <a class="nav-pill active" href="#work">Work</a>
       <a class="nav-pill muted" href="about/">About</a>
-      <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-        <img src="assets/linkedin.svg" alt="" />
-      </a>
+      <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><img src="assets/linkedin.svg" alt="" /></a>
     </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
-      <img src="assets/menu-icon.png" alt="" />
-    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu"><img src="assets/menu-icon.png" alt="" /></button>
   </header>
 
   <main>
@@ -63,38 +54,138 @@
     </section>
 
     <section class="logo-strip" aria-label="Featured organizations">
-      <div class="marquee-track">
+      <div class="logo-track">
         <img src="assets/hci-ai.png" alt="Human-Centered Computing and Extended Reality Lab" />
         <img src="assets/siemens-healthineers.svg" alt="Siemens Healthineers" />
-        <img class="wide" src="assets/bmw-logo.png" alt="BMW Group" />
+        <img src="assets/bmw-logo.png" alt="BMW Group" />
         <img src="assets/everllence-logo.png" alt="Everllence" />
-        <img src="assets/hci-ai.png" alt="" />
-        <img src="assets/siemens-healthineers.svg" alt="" />
-        <img class="wide" src="assets/bmw-logo.png" alt="" />
-        <img src="assets/everllence-logo.png" alt="" />
       </div>
-      <!-- <button class="marquee-toggle" type="button">Pause</button> -->
     </section>
 
-    <section class="work-section" id="work">
-      <div class="tablist" role="group" aria-label="Filter projects by category">
-        <button class="tab" data-filter="all" type="button" aria-pressed="true">All</button>
-        <button class="tab" data-filter="arxr" type="button" aria-pressed="false">XR</button>
-        <button class="tab" data-filter="product" type="button" aria-pressed="false">Product Design</button>
-        <button class="tab" data-filter="graphic" type="button" aria-pressed="false">Graphic Design</button>
-      </div>
-      <div class="project-grid" id="projectGrid"></div>
-    </section>
-
-    <section class="experiments" aria-labelledby="experiments-title">
+    <section class="work-section" id="work" aria-labelledby="medical-title">
       <div class="section-heading">
-        <h2 id="experiments-title">Experiments &amp; Exploration</h2>
-        <p>2&ndash;4 days hackathons and workshops around emerging tech</p>
+        <h2 id="medical-title">Medical XR</h2>
+        <p>Two published studies with scrub nurses</p>
       </div>
-      <div class="experiment-grid" id="experimentGrid"></div>
+      <div class="project-grid">
+        <a class="card span-6" href="projects/ar/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/ar.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Augmented Reality Tool Assembly Guidance</h3>
+            <p class="desc">Research, development, and evaluation of an AR gaze UI and 3D in-situ assembly animations</p>
+            <div class="tags"><span class="tag">Augmented Reality</span><span class="tag">Interaction Design</span><span class="tag">User Study</span><span class="tag">Unity</span><span class="tag">HoloLens 2</span></div>
+          </div>
+        </a>
+        <a class="card span-6" href="projects/gaze-selection/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/gaze-selection.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Hands-Free AR Gaze Selection</h3>
+            <p class="desc">Research, development, and evaluation of gaze selection techniques for AR interfaces</p>
+            <div class="tags"><span class="tag">Augmented Reality</span><span class="tag">Eye Tracking</span><span class="tag">User Study</span><span class="tag">Unity</span><span class="tag">Magic Leap 2</span></div>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <section class="contact" id="about" aria-label="Contact">
+    <section class="work-section" aria-labelledby="xr-title">
+      <div class="section-heading">
+        <h2 id="xr-title">More XR</h2>
+        <p>Made for a museum, for brainstorming, and for stress relief</p>
+      </div>
+      <div class="project-grid">
+        <a class="card span-4" href="projects/everllence/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/everllence.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Augmented Reality 3D Viewer</h3>
+            <p class="desc">A zero-to-one web augmented reality experience in a museum</p>
+            <div class="tags"><span class="tag">Augmented Reality</span><span class="tag">UI Design</span><span class="tag">Web</span><span class="tag">Smartphone</span></div>
+          </div>
+        </a>
+        <a class="card span-4" href="https://duckxr.framer.website/" target="_blank" rel="noreferrer">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/duckxr.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>DuckXR</h3>
+            <p class="desc">A mixed reality ideation experience based on rubber-duck debugging</p>
+            <div class="tags"><span class="tag">Mixed Reality</span><span class="tag">User Experience</span><span class="tag">Figma</span><span class="tag">Unity</span><span class="tag">Meta Quest 3</span></div>
+          </div>
+        </a>
+        <a class="card span-4" href="projects/wtfire/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/wtfire.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>WTFire?!</h3>
+            <p class="desc">Have you ever played "Smash your PC"? We made a mixed reality experience where you throw virtual objects into a bonfire</p>
+            <div class="tags"><span class="tag">Mixed Reality</span><span class="tag">Gamification</span><span class="tag">WebXR</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="experiments" aria-labelledby="more-title">
+      <div class="section-heading">
+        <h2 id="more-title">Hackathons and other projects</h2>
+        <p>Two hackathon wins, a typeface, volunteer work, and a therapist dashboard</p>
+      </div>
+      <div class="experiment-grid">
+        <div class="card">
+          <div class="card-media scene wip" data-label="WIP"><img class="scene-img" src="assets/scenes/solar-twin.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Solar Panel Digital Twin</h3>
+            <p class="desc">Designed and built a digital twin of a house and connected it to real-time solar panel data</p>
+            <div class="tags"><span class="tag">Digital Twin</span><span class="tag">Unity</span><span class="tag">Hackathon</span></div>
+          </div>
+        </div>
+        <a class="card" href="projects/hackbay/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/hackbay.svg" alt="" width="320" height="200" loading="lazy" /><span class="avatar-badge"><img src="assets/avatar-trophy.avif" alt="Winner" /></span></div>
+          <div class="card-body">
+            <h3>Lost &amp; Found</h3>
+            <p class="desc">Crate-tracking concept for Schaeffler, winner of the Best Use Case prize</p>
+            <div class="tags"><span class="tag">UX Research</span><span class="tag">Brand Design</span><span class="tag">Data Visualisation</span></div>
+          </div>
+        </a>
+        <a class="card" href="projects/city-saviours/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/city-saviours.svg" alt="" width="320" height="200" loading="lazy" /><span class="avatar-badge"><img src="assets/avatar-trophy.avif" alt="Winner" /></span></div>
+          <div class="card-body">
+            <h3>City Saviours</h3>
+            <p class="desc">A metaverse game about making greener choices every day</p>
+            <div class="tags"><span class="tag">Metaverse</span><span class="tag">Gamification</span><span class="tag">Roblox</span></div>
+          </div>
+        </a>
+        <a class="card" href="projects/bmw/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/bmw.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Here &amp; Now</h3>
+            <p class="desc">A location-based social app that connects BMW car owners in the region</p>
+            <div class="tags"><span class="tag">UX Design</span><span class="tag">UX Research</span><span class="tag">UI Design</span><span class="tag">Figma</span></div>
+          </div>
+        </a>
+        <a class="card" href="projects/pfa/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/pfa.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>PfA Data Visualization and Content Design</h3>
+            <p class="desc">Educational social media visuals made from wildlife rescue data</p>
+            <div class="tags"><span class="tag">Data Visualisation</span><span class="tag">Power BI</span><span class="tag">Figma</span></div>
+          </div>
+        </a>
+        <a class="card" href="projects/mean-hand-symbols/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/mean-hand-symbols.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>Mean Hand Symbols</h3>
+            <p class="desc">A mathematical symbol system written by no single hand</p>
+            <div class="tags"><span class="tag">Experimental Typeface</span><span class="tag">Python</span><span class="tag">AI Coding Assistant</span></div>
+          </div>
+        </a>
+        <a class="card" href="projects/vr-rehab/">
+          <div class="card-media scene"><img class="scene-img" src="assets/scenes/vr-rehab.svg" alt="" width="320" height="200" loading="lazy" /></div>
+          <div class="card-body">
+            <h3>VR Hand Rehabilitation Exergame</h3>
+            <p class="desc">VR mini-exergames and a data dashboard for therapists</p>
+            <div class="tags"><span class="tag">Virtual Reality</span><span class="tag">Figma</span><span class="tag">Power BI</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact project-contact" id="contact" aria-label="Contact">
       <h2>Want to work together?</h2>
       <p>If you like what you see and want to work together, get in touch!</p>
       <a href="mailto:prathikp.prasad@gmail.com?subject=Contact%20via%20Portfolio">prathikp.prasad@gmail.com</a>

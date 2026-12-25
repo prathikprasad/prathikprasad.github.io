@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KARVIMIO AR Assembly Guidance</title>
+  <title>KARVIMIO AR Assembly Guidance, Prathik Prasad</title>
   <meta name="description" content="Hands-free AR assembly guidance for surgical instruments in the operating room." />
   <meta property="og:title" content="KARVIMIO AR Assembly Guidance" />
   <meta property="og:description" content="Hands-free AR assembly guidance for surgical instruments in the operating room." />
@@ -47,7 +47,25 @@
     </section>
 
     <section class="case-panel case-intro">
-      <p class="case-kicker"><strong>The Vision: Replacing Paper Manuals with Sterile Spatial Guidance</strong></p>
+      <p class="case-kicker">Hands-free AR instructions that replace the paper manual when scrub nurses assemble surgical instruments. Tested with 32 participants.</p>
+    </section>
+
+    <section class="case-section">
+      <div class="case-overview">
+        <div class="case-meta-grid" aria-label="Project facts">
+          <div><p><strong>Role</strong><br />XR interaction designer and researcher</p></div>
+          <div><p><strong>When</strong><br />September 2023 to March 2024</p></div>
+          <div><p><strong>Where</strong><br />Master thesis at the <a href="https://hex-lab.io/" target="_blank" rel="noreferrer">HEX Lab</a>, with Klinikum rechts der Isar</p></div>
+          <div><p><strong>Tools</strong><br />HoloLens 2, Unity, Azure Kinect</p></div>
+        </div>
+        <div class="scene" role="img" aria-label="Animation: an AR panel points to a screw on the table, a ghost image shows where it goes, and the screw moves into the clamp."><img class="scene-img" src="../../assets/scenes/ar.svg" alt="" width="320" height="200" /></div>
+      </div>
+      <nav class="case-toc" aria-label="On this page">
+        <a class="case-link" href="#problem">Problem</a>
+        <a class="case-link" href="#process">Process</a>
+        <a class="case-link" href="#solution">Solution</a>
+        <a class="case-link" href="#result">Result</a>
+      </nav>
     </section>
 
     <section class="case-panel publication-panel">
@@ -63,14 +81,14 @@
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2><strong>Context &amp; Opportunity</strong></h2>
-        <p>In high-stakes medical environments, the flawless preparation and assembly of complex surgical instruments is critical to patient safety and operational efficiency. Surgical staff are frequently required to assemble specialized, rarely used tools under immense pressure.</p>
-        <p>At the Human-Centered Computing and Extended Reality (HEX) Lab at the Technical University of Munich, in collaboration with Klinikum rechts der Isar, we initiated KARVIMIO to address this workflow bottleneck.</p>
+        <h2>The Vision: <strong>Replacing Paper Manuals with Sterile Spatial Guidance</strong></h2>
+        <p>Correctly prepared surgical instruments are critical for patient safety, yet staff often have to assemble specialized, rarely used tools under great time pressure.</p>
+        <p>We started KARVIMIO to solve this at the Human-Centered Computing and Extended Reality (HEX) Lab, Technical University of Munich, with Klinikum rechts der Isar.</p>
       </div>
       <div class="case-copy">
         <h2>My Role: <strong>XR Interaction Designer &amp; Researcher</strong></h2>
-        <p>I conceptualized, designed, and evaluated spatial interfaces that could replace paper manuals without compromising sterility or focus in the operating room.</p>
-        <p>The system used HoloLens 2, AI-based object recognition, and markerless 6D pose estimation to deliver context-aware instructions directly into the user's field of view.</p>
+        <p>I conceptualized, designed, and evaluated spatial interfaces that could replace paper manuals without compromising sterility or focus.</p>
+        <p>The system uses HoloLens 2, AI-based object recognition, and markerless 6D pose estimation to show instructions in the user's field of view.</p>
       </div>
       <div class="case-media-grid full-span">
         <img src="../../assets/ar/KARVIMIO AR Interface Overview.webp" alt="KARVIMIO AR Interface Overview" width="2400" height="1702" />
@@ -79,145 +97,149 @@
     </section>
 
     <section class="case-panel">
-      <p>The opportunity was to move from static 2D manuals to dynamic 3D spatial guidance. By giving users hands-free, step-by-step instructions, we aimed to reduce cognitive load, minimize assembly errors, and mitigate the cascading delays that affect surgical procedures.</p>
+      <p>The opportunity: move from static 2D manuals to hands-free 3D guidance, with less cognitive load, fewer assembly errors, and fewer delays in surgery.</p>
     </section>
+
+    <h2 class="case-part" id="problem">Problem</h2>
 
     <section class="case-section two-column metric-section">
       <div class="metric-card">
         <strong>50.5%</strong>
         <span>OR Nurse Interruptions</span>
-        <p>Percentage of OR interruptions directly affecting nursing staff during procedures.</p>
+        <p>Share of interruptions in the OR that affect nurses.</p>
       </div>
       <div class="metric-card">
         <strong>35.1%</strong>
         <span>Surgical Interruptions</span>
-        <p>Percentage of equipment-related interruptions impacting surgeons.</p>
+        <p>Share of interruptions in the OR that affect surgeons.</p>
       </div>
     </section>
 
     <section class="persona-panel">
       <div>
-        <h2>Elena, <strong>Senior Scrub Nurse</strong></h2>
+        <h3>Elena, <strong>Senior Scrub Nurse</strong></h3>
         <p>Operating Room Specialist</p>
       </div>
       <div class="persona-details">
-        <div><p>GOALS</p><ul><li>Maintain absolute sterility during instrument preparation.</li><li>Assemble complex, rarely used surgical tools quickly and accurately.</li><li>Minimize dependency on circulating nurses for instruction retrieval.</li></ul></div>
-        <div><p>FRUSTRATIONS</p><ul class="minus-list"><li>Having to verbally direct a non-sterile colleague to turn pages in a paper manual.</li><li>Translating ambiguous 2D diagrams into 3D physical assemblies under time pressure.</li><li>Visual clutter and densely packed instrument tables causing cognitive overload.</li></ul></div>
+        <div><p>GOALS</p><ul><li>Keep everything sterile while preparing instruments.</li><li>Assemble complex, rarely used tools quickly and accurately.</li><li>Depend less on circulating nurses for instructions.</li></ul></div>
+        <div><p>FRUSTRATIONS</p><ul class="minus-list"><li>Having to ask a non-sterile colleague to turn the manual's pages.</li><li>Turning unclear 2D diagrams into 3D assemblies under time pressure.</li><li>Crowded instrument tables that cause cognitive overload.</li></ul></div>
       </div>
       <p><em>"I cannot break scrub to check a manual, so I have to guess or wait for someone to help me. Both options waste critical time."</em></p>
     </section>
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2>The Problem in Depth: <strong>Paper is Non-Sterile</strong></h2>
-        <p>The current standard for surgical instrument assembly relies heavily on paper-based manuals. In the operating room, this creates a severe usability flaw: a scrub nurse cannot touch paper without compromising sterility.</p>
-        <p>As a result, the nurse must rely on a second, non-sterile team member to hold the manual and turn pages. This dependency consumes time from two skilled professionals and distracts from the immediate task.</p>
+        <h3><strong>Paper is Non-Sterile</strong></h3>
+        <p>Instruments are usually assembled with paper manuals, but a scrub nurse cannot touch paper without compromising sterility.</p>
+        <p>A second, non-sterile person has to hold the manual and turn the pages, which takes up two skilled people.</p>
       </div>
       <div class="case-copy">
-        <h2>The Cognitive Gap: <strong>2D Schematics vs. 3D Reality</strong></h2>
-        <p>Translating 2D technical schematics into 3D physical actions requires high cognitive effort. In a dense OR setup with multiple instrument parts scattered across sterile tables, identifying the correct component and orientation becomes a stress-inducing process.</p>
-        <p>We needed a solution that eliminated physical interaction with instructional materials while providing unambiguous spatial context.</p>
+        <h3>The Cognitive Gap: <strong>2D Schematics vs. 3D Reality</strong></h3>
+        <p>Turning 2D drawings into 3D actions takes a lot of mental effort, especially with many parts spread across sterile tables.</p>
+        <p>We needed a solution that nobody has to touch and that gives clear spatial context.</p>
       </div>
       <img class="full-span" src="../../assets/ar/The Cognitive Gap.webp" alt="The Cognitive Gap" width="2400" height="656" loading="lazy" />
     </section>
 
+    <h2 class="case-part" id="process">Process</h2>
+
     <section class="case-section research-flow-section">
       <div class="case-copy">
-        <h2>Research &amp; Discovery: <strong>A 32-Person Within-Subject Study</strong></h2>
+        <h3>Research &amp; Discovery: <strong>A 32-Person Within-Subject Study</strong></h3>
         <div class="research-flow-row">
-          <p>To systematically evaluate AR guidance, we designed a within-subject user study with 32 participants: 16 medical experts with OR experience and 16 laypeople. Participants assembled four 3D-printed instruments of varying complexity using four guidance methods: paper baseline, marker-fixed AR, field-of-view fixed AR, and in-situ AR.</p>
+          <p>16 medical experts with OR experience and 16 laypeople assembled four 3D-printed instruments using four guidance methods: paper, marker-fixed AR, field-of-view (FoV) fixed AR, and in-situ AR.</p>
           <img class="case-image-contained" src="../../assets/ar/userstudyflow.jpg" alt="User Study Procedure" width="1600" height="879" loading="lazy" />
         </div>
-        <p>We structured the evaluation around the General Assembly Task Model (GATM), which breaks assembly into measurable blocks: locating a part, picking it up, finding its correct orientation, and executing the final assembly. We collected objective metrics such as task completion time and error rates, alongside NASA-TLX, System Usability Scale, and User Experience Questionnaire feedback.</p>
+        <p>The General Assembly Task Model (GATM) splits assembly into measurable steps. We measured time and errors, and collected NASA-TLX, System Usability Scale (SUS), and User Experience Questionnaire (UEQ) ratings.</p>
       </div>
     </section>
 
     <section class="pipeline-grid">
-      <article class="pipeline-card"><span>1</span><h2><strong>t-locate</strong></h2><p>User scans the workspace to find the required component. Dense visual clutter makes small, similarly colored parts difficult to identify.</p></article>
-      <article class="pipeline-card"><span>2</span><h2><strong>t-pick</strong></h2><p>User physically grasps the targeted component. Ambiguous highlighting can lead to accidentally picking the wrong part.</p></article>
-      <article class="pipeline-card"><span>3</span><h2><strong>t-locate-pos</strong></h2><p>User determines the correct spatial orientation and destination for the part.</p></article>
-      <article class="pipeline-card"><span>4</span><h2><strong>t-assemble</strong></h2><p>User connects the component to the main assembly housing while hands may occlude the AR guide.</p></article>
-      <article class="pipeline-card"><span>5</span><h2><strong>Feedback</strong></h2><p>Participants evaluated cognitive load, usability, and the clarity of each AR visualization method.</p></article>
+      <article class="pipeline-card"><span>1</span><h3><strong>t-locate</strong></h3><p>Find the required part. Clutter makes small, similarly colored parts hard to spot.</p></article>
+      <article class="pipeline-card"><span>2</span><h3><strong>t-pick</strong></h3><p>Pick up the part. Unclear highlighting can lead to the wrong one.</p></article>
+      <article class="pipeline-card"><span>3</span><h3><strong>t-locate-pos</strong></h3><p>Work out where the part goes and how it is oriented.</p></article>
+      <article class="pipeline-card"><span>4</span><h3><strong>t-assemble</strong></h3><p>Connect the part to the assembly, while hands may cover the AR guide.</p></article>
+      <article class="pipeline-card"><span>5</span><h3><strong>Feedback</strong></h3><p>Rate the cognitive load, usability, and clarity of each method.</p></article>
     </section>
 
     <section class="case-panel">
-      <p>Participants praised the hands-free nature of AR. One lay participant described it as "intuitive, more time-saving than traditional manuals as well as independent of a second person." But the in-situ method revealed a critical flaw: when white holograms overlapped white physical components, exact orientation was hard to read.</p>
+      <p>Participants praised the hands-free guidance. One layperson called it "intuitive, more time-saving than traditional manuals as well as independent of a second person." But the in-situ method had a critical flaw: white holograms on white parts made the exact orientation hard to read.</p>
     </section>
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2>Framing the Challenge: <strong>Guidance Without Obstruction</strong></h2>
-        <p>The core design challenge became clear: how do we provide precise, context-aware 3D guidance without digital overlays obstructing the user's view of the physical task?</p>
-        <p>The OR constraints meant we could not rely on QR codes or physical markers because they compromise sterility. We had to use markerless 6D pose estimation, which introduced latency and spatial offset.</p>
+        <h3>Framing the Challenge: <strong>Guidance Without Obstruction</strong></h3>
+        <p>The core design challenge: how do we give precise 3D guidance without covering the user's view of the task?</p>
+        <p>QR codes and physical markers would compromise sterility, so we had to track the instruments without markers.</p>
       </div>
       <div class="case-copy">
-        <h2>Technical Constraints: <strong>Markerless Tracking in Practice</strong></h2>
-        <p>A top-down Azure Kinect camera tracked instruments and sent RGB and depth data to a server running AI processing at 16 frames per second. The resulting 6D pose data was transmitted by Wi-Fi to the HoloLens 2.</p>
-        <p>This offloaded heavy processing, but introduced 60 ms latency and a pose estimation error ranging from 0.5 cm to 2 cm. For millimeter-precise surgical tools, that offset could make in-situ holograms feel misaligned.</p>
+        <h3>Technical Constraints: <strong>Markerless Tracking in Practice</strong></h3>
+        <p>Tracking runs on a server instead of the headset. This adds latency and a small spatial offset, and with precise surgical tools even a small offset makes in-situ holograms feel misaligned.</p>
       </div>
     </section>
 
     <section class="pipeline-grid">
-      <article class="pipeline-card"><span>1</span><h2><strong>Data Capture</strong></h2><p>Azure Kinect captures top-down RGB and depth images of the sterile workspace.</p></article>
-      <article class="pipeline-card"><span>2</span><h2><strong>Pose Estimation</strong></h2><p>YOLOv8Pose processes images at 16 FPS to determine 6D coordinates.</p></article>
-      <article class="pipeline-card"><span>3</span><h2><strong>Transmission</strong></h2><p>Pose data travels over local Wi-Fi to the HoloLens 2 with 60 ms latency.</p></article>
-      <article class="pipeline-card"><span>4</span><h2><strong>AR Registration</strong></h2><p>A Unity application maps coordinates into the spatial environment.</p></article>
-      <article class="pipeline-card"><span>5</span><h2><strong>UI Anchoring</strong></h2><p>Tooltips and instruction panels are anchored so guidance remains readable.</p></article>
+      <article class="pipeline-card"><span>1</span><h3><strong>Data Capture</strong></h3><p>Azure Kinect captures RGB and depth images from above.</p></article>
+      <article class="pipeline-card"><span>2</span><h3><strong>Pose Estimation</strong></h3><p>YOLOv8Pose estimates 6D poses at 16 FPS.</p></article>
+      <article class="pipeline-card"><span>3</span><h3><strong>Transmission</strong></h3><p>Poses reach the HoloLens 2 over local Wi-Fi with 60 ms latency.</p></article>
+      <article class="pipeline-card"><span>4</span><h3><strong>AR Registration</strong></h3><p>A Unity app maps the poses into the room.</p></article>
+      <article class="pipeline-card"><span>5</span><h3><strong>UI Anchoring</strong></h3><p>Tooltips and panels are anchored so they stay readable.</p></article>
     </section>
+
+    <h2 class="case-part" id="solution">Solution</h2>
 
     <section class="principle-grid">
       <article class="principle-card">
         <div class="principle-icon">01</div>
-        <h2><strong>Absolute Sterility</strong></h2>
-        <p>Zero physical touch required to navigate instructions; the interaction model relies entirely on gaze.</p>
+        <h3><strong>Absolute Sterility</strong></h3>
+        <p>No touch is needed. The instructions are controlled by gaze alone.</p>
       </article>
       <article class="principle-card">
         <div class="principle-icon">02</div>
-        <h2><strong>Unobstructed Vision</strong></h2>
-        <p>Digital overlays must never completely occlude the user's hands or the instrument connections.</p>
+        <h3><strong>Unobstructed Vision</strong></h3>
+        <p>Overlays must never fully cover the user's hands or the instrument connections.</p>
       </article>
       <article class="principle-card">
         <div class="principle-icon">03</div>
-        <h2><strong>Graceful Degradation</strong></h2>
-        <p>The UI must remain helpful even when markerless tracking introduces a 0.5-2 cm spatial offset.</p>
+        <h3><strong>Graceful Degradation</strong></h3>
+        <p>The UI must stay helpful even when tracking is slightly off.</p>
       </article>
     </section>
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2>Design Exploration: <strong>Rendering for Clarity</strong></h2>
-        <p>We prototyped six visual shaders for AR overlays: solid, semi-transparent, wireframe plus fill, standard wireframe, Fresnel, and silhouette. The goal was to balance structural context with real-world visibility.</p>
-        <p>Solid models looked impressive in isolation but failed in practice because they blocked the user's grip. Standard wireframes kept the physical hands visible but lacked enough depth information for precise assembly.</p>
+        <h3>Design Exploration: <strong>Rendering for Clarity</strong></h3>
+        <p>We prototyped six shaders for the AR overlays: solid, semi-transparent, wireframe plus fill, wireframe, Fresnel, and silhouette.</p>
+        <p>Solid models looked impressive but blocked the view of the user's grip. Wireframes kept the hands visible but lacked depth information.</p>
       </div>
       <div class="case-copy">
-        <h2>Iteration: <strong>Wireframe plus Translucent Fill</strong></h2>
-        <p>A wireframe with light translucent fill gave the best combination of structural cues and visibility. But placement mattered as much as material. We tested in-situ, FoV-fixed, and marker-fixed spatial paradigms.</p>
-        <p>In-situ felt the most futuristic, but the 0.5-2 cm tracking offset made it mentally taxing. Marker-fixed and FoV-fixed guidance kept the work surface clearer and gave users a stable point of reference.</p>
+        <h3>Iteration: <strong>Wireframe plus Translucent Fill</strong></h3>
+        <p>A wireframe with a light translucent fill gave the best mix of structure and visibility. Placement mattered just as much.</p>
+        <p>In-situ felt the most futuristic, but the tracking offset made it mentally taxing. Marker-fixed and FoV-fixed guidance kept the work surface clear and gave users a stable reference.</p>
       </div>
       <img class="full-span" src="../../assets/ar/Rendering Shaders Comparison.webp" alt="Rendering Shaders Comparison" width="2400" height="699" loading="lazy" />
     </section>
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2>Interaction Design: <strong>Hands-Free Control</strong></h2>
-        <p>Physical interaction with the UI was prohibited, so we designed a gaze-controlled interface. Large Previous and Next buttons were anchored spatially within the user's environment.</p>
-        <p>To prevent accidental triggers while users scanned a busy table, the system used a deliberate 3-second dwell time. A progressive visual fill and concluding chime confirmed navigation.</p>
+        <h3>Interaction Design: <strong>Hands-Free Control</strong></h3>
+        <p>Users could not touch the UI, so we designed a gaze-controlled interface with large Previous and Next buttons placed in the room.</p>
+        <p>A 3-second dwell time prevents accidental triggers while users scan the table. A visual fill shows progress and a chime confirms the action.</p>
       </div>
       <div class="case-copy">
-        <h2>Reducing Cognitive Load: <strong>Locate First, Assemble Second</strong></h2>
-        <p>We separated picking instructions from assembly instructions. First, a color-coded floating tooltip with a directional arrow pointed to the physical object to pick up. Then, once the part was identified, the system showed the 3D animation explaining how it connected to the main assembly.</p>
-        <p>This reduced visual clutter and gave each step a clear purpose.</p>
+        <h3>Reducing Cognitive Load: <strong>Locate First, Assemble Second</strong></h3>
+        <p>First, a color-coded tooltip with an arrow points to the part to pick up. Then a 3D animation shows how it connects. Separating the two reduced clutter and gave each step a clear purpose.</p>
       </div>
       <video class="full-span" controls autoplay loop muted playsinline loading="lazy" width="1280" height="720" poster="../../assets/ar/Gaze-Controlled Navigation.poster.webp" aria-label="Gaze-Controlled Navigation" src="../../assets/ar/Gaze-Controlled Navigation.mp4"></video>
     </section>
 
     <section class="case-panel">
-      <p>We finalized marker-fixed mode as the primary fallback because it kept the user's central field of view unobstructed. The instruction UI and animations stayed in a static, world-fixed position above the workspace, making the table easier to read and reducing the mental cost of tracking jitter.</p>
+      <p>We chose marker-fixed mode as the primary fallback: instructions and animations stay in a fixed position above the workspace, which keeps the view clear and reduces the mental cost of tracking jitter.</p>
     </section>
 
     <section class="case-panel result-panel">
-      <h2>The Solution: <strong>KARVIMIO AR</strong></h2>
-      <p>The final experience blends spatial computing and computer vision. A dark blue, semi-transparent instruction panel floats unobtrusively in the environment while markerless tracking identifies sterile 3D-printed instruments on the table and places color-coded tooltips over the exact parts required for each step.</p>
+      <h3><strong>KARVIMIO AR</strong></h3>
+      <p>A dark blue, semi-transparent panel floats in the room, while markerless tracking finds the instruments on the table and places color-coded tooltips over the parts needed for each step.</p>
       <div class="result-grid compact-result-grid">
         <div class="result-media"><img src="../../assets/ar/beforeandafter.webp" alt="Before and After" width="1942" height="1517" loading="lazy" /></div>
         <div class="result-media"><video controls autoplay loop muted playsinline loading="lazy" width="1280" height="720" poster="../../assets/ar/Ghosting Animation Sequence.poster.webp" aria-label="Ghosting Animation Sequence" src="../../assets/ar/Ghosting Animation Sequence.mp4"></video></div>
@@ -225,233 +247,47 @@
       </div>
     </section>
 
+    <h2 class="case-part" id="result">Result</h2>
+
     <section class="case-section two-column metric-section">
       <div class="metric-card">
         <strong>82.50</strong>
         <span>SUS Score</span>
-        <p>Achieved by marker-fixed AR guidance, indicating excellent usability.</p>
+        <p>Reached by marker-fixed AR guidance, indicating excellent usability.</p>
       </div>
       <div class="metric-card">
         <strong>0.55</strong>
         <span>Average Errors</span>
-        <p>Average errors made by medical experts using AR, compared with 1.20 by laypeople.</p>
+        <p>Average errors made by medical experts across all methods, compared with 1.20 by laypeople.</p>
       </div>
     </section>
 
     <section class="case-section two-column impact-results-section">
       <div class="case-copy">
-        <h2>Impact &amp; Results: <strong>Stability Beat Spectacle</strong></h2>
-        <p>The 32-person study validated the design direction. AR methods scored higher in user experience, especially in stimulation and novelty, while marker-fixed AR achieved the strongest usability outcome.</p>
-        <p>Medical experts made significantly fewer assembly errors than laypeople and recognized the value of the system for training. Expert feedback reinforced the decision to keep the table clear, while participants noted that graphic representation of the parts to be picked helped a lot.</p>
-        <p>Despite the appeal of in-situ animations, the data showed that users had to compensate for tracking offsets. By prioritizing stability and clear visibility over flashy overlays, we delivered a tool better suited to medical professionals.</p>
+        <h3><strong>Stability Beat Spectacle</strong></h3>
+        <p>The study confirmed the design direction. AR scored higher in user experience, especially in stimulation and novelty, and marker-fixed AR had the best usability.</p>
+        <p>Medical experts made significantly fewer errors than laypeople and saw the system's value for training.</p>
+        <p>In-situ animations were appealing, but users had to compensate for the tracking offset. Stability and visibility served medical professionals better than flashy overlays.</p>
       </div>
       <img class="case-image-contained" src="../../assets/ar/UsabilityScore Outcomes.svg" alt="Usability Score Outcomes" width="367" height="399" loading="lazy" />
     </section>
 
     <section class="case-section two-column">
       <div class="case-copy">
-        <h2>Reflection: <strong>Designing for Mission-Critical AR</strong></h2>
-        <p>KARVIMIO was a lesson in the realities of deploying spatial computing in high-stakes environments. What looks best in a concept video, such as holograms perfectly overlaying physical objects, can hinder performance if the tracking is not flawless.</p>
-        <p>The 0.5-2 cm offset showed that graceful degradation is essential. A stable, slightly offset reference can be more useful than a jittery overlay that tries to be perfectly aligned.</p>
+        <h3>Reflection: <strong>Designing for Mission-Critical AR</strong></h3>
+        <p>Holograms that perfectly overlay real objects look best in a concept video, but they can hurt performance if the tracking is not flawless.</p>
+        <p>Graceful degradation is essential: a stable reference slightly to the side can be more useful than a jittery overlay that tries to align perfectly.</p>
       </div>
       <div class="case-copy">
-        <h2>Next Steps: <strong>Handling Occlusion</strong></h2>
-        <p>The next iteration will focus on refining AI tracking to handle severe hand occlusions, which remains the biggest technical hurdle.</p>
-        <p>We also plan to explore context-aware UI that automatically transitions from solid to wireframe rendering as the user's hand approaches the assembly point.</p>
+        <h3>Next Steps: <strong>Handling Occlusion</strong></h3>
+        <p>The biggest technical hurdle is still tracking parts while hands cover them.</p>
+        <p>We also plan to explore a UI that switches from solid to wireframe as the user's hand approaches the assembly point.</p>
       </div>
       <img class="full-span" src="../../assets/ar/Physical Testing Artifacts.webp" alt="Physical Testing Artifacts" width="2400" height="1265" loading="lazy" />
     </section>
 
     <section class="case-panel">
-      <p><strong>Key insight:</strong> In high-stakes environments, UI stability trumps spatial immersion. Users prefer a static, reliable reference over a dynamic overlay that jitters or misaligns due to tracking latency.</p>
-    </section>
-
-    <section class="case-panel case-hero">
-      <h2>Evaluating Hands-Free Gaze-Driven Selection for Surgical AR</h2>
-    </section>
-
-    <section class="case-panel case-intro">
-      <p class="case-kicker"><strong>The Next Question: How Should Sterile Users Select AR Instructions?</strong></p>
-    </section>
-
-    <section class="case-panel publication-panel">
-      <div>
-      <p>Publication: <strong>Evaluation of Handsfree Selection Techniques for Augmented Reality User Interfaces</strong></p>
-      <p>J. Kreimeier, <strong>P. Prasad</strong>, F. Merkl, J. Hoegl, S. Andress, D. Roth</p>
-      <p><strong>2026 EuroXR</strong> Accepted</p>
-      </div>
-      <div class="publication-logos">
-        <img src="../../assets/references/euroxr2026.png" alt="EuroXR 2026 Valencia" width="140" height="41" loading="lazy" />
-      </div>
-    </section>
-
-    <section class="case-section two-column">
-      <div class="case-copy">
-        <h2><strong>Context &amp; Opportunity</strong></h2>
-        <p>After establishing KARVIMIO as an AR assistance system for surgical instrument assembly, the next challenge was interaction. Scrub nurses perform complex bimanual tasks and cannot touch controllers, screens, or hand-tracking buttons without violating sterility.</p>
-        <p>Voice commands were also unsuitable because operating rooms are noisy and speech recognition failures can become hazardous in a high-pressure clinical workflow.</p>
-      </div>
-      <div class="case-copy">
-        <h2>My Role: <strong>XR Interaction Designer &amp; Researcher</strong></h2>
-        <p>I designed, prototyped, and evaluated gaze-driven selection techniques for Magic Leap 2 using Unity 2022.3.30f1 and MRTK 2.8.3.0.</p>
-        <p>The goal was to benchmark eye-only selection against multimodal baselines and identify an interaction model that maximized precision while minimizing physical and cognitive workload.</p>
-      </div>
-      <img class="full-span" src="../../assets/ar/The KARVIMIO Operating Room Setup.png" alt="The KARVIMIO Operating Room Setup" width="618" height="314" loading="lazy" />
-    </section>
-
-    <section class="case-section two-column">
-      <div class="case-copy">
-        <h2>The Problem in Depth: <strong>The Midas Touch Dilemma</strong></h2>
-        <p>Gaze interfaces must distinguish between a user simply looking at an element and intentionally selecting it. Continuous head movement and long dwell times can solve this technically, but they create physical fatigue during long procedures.</p>
-        <p>Scrub nurses work under intense temporal demand, so even small interaction delays can disrupt surgical flow.</p>
-      </div>
-      <div class="case-copy">
-        <h2>Baseline Trade-Offs: <strong>Foot Pedal vs. Eye-Only Input</strong></h2>
-        <p>Foot pedals are common in medical contexts and provide mechanical certainty, but they add hardware, limit mobility, and can introduce tripping hazards.</p>
-        <p>Eye-only inputs such as blinking and winking require no external hardware, but depend heavily on headset sensor accuracy and can create false positives.</p>
-      </div>
-      <img class="full-span ar-medium-image" src="../../assets/ar/Mapping the Hands-Free Constraints.webp" alt="Mapping the Hands-Free Constraints" width="2400" height="1438" loading="lazy" />
-    </section>
-
-    <section class="persona-panel">
-      <div>
-        <h2>Sarah, <strong>Scrub Nurse</strong></h2>
-        <p>Operating Room Specialist</p>
-      </div>
-      <div class="persona-details">
-        <div><p>GOALS</p><ul><li>Assemble complex surgical instruments quickly and sterilely.</li><li>Access procedural manuals without breaking scrub.</li></ul></div>
-        <div><p>FRUSTRATIONS</p><ul class="minus-list"><li>Voice commands fail over the loud noise of the OR.</li><li>Hands cannot be used to tap AR buttons due to sterility protocols.</li><li>Accidental selections could skip crucial procedural steps.</li></ul></div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-copy">
-        <h2>Research &amp; Discovery: <strong>Benchmarking Four Selection Techniques</strong></h2>
-        <p>We ran a within-subject study using a Latin-square design to balance condition ordering. The 32 participants were split into 16 professional scrub nurses and 16 non-medical laypeople, allowing us to isolate how domain expertise changes workload perception and usability expectations.</p>
-        <p>Participants completed a precise 3D object alignment task using four selection techniques: 2-second dwell time, double-blink, double-wink, and a physical foot pedal baseline. We logged task completion time and per-selection interaction time, then collected NASA-TLX, SUS, and UEQ feedback.</p>
-      </div>
-    </section>
-
-    <section class="pipeline-grid">
-      <article class="pipeline-card"><span>1</span><h2><strong>Consent &amp; Setup</strong></h2><p>Participants completed demographic surveys and acclimatized to Magic Leap 2 through gaze calibration.</p></article>
-      <article class="pipeline-card"><span>2</span><h2><strong>Tutorial</strong></h2><p>Users practiced each selection technique five times to build baseline familiarity.</p></article>
-      <article class="pipeline-card"><span>3</span><h2><strong>Alignment Task</strong></h2><p>Participants aligned a 3D object along X, Y, and Z axes while telemetry was logged.</p></article>
-      <article class="pipeline-card"><span>4</span><h2><strong>Questionnaires</strong></h2><p>NASA-TLX, SUS, and UEQ captured perceived workload, usability, and experience quality.</p></article>
-      <article class="pipeline-card"><span>5</span><h2><strong>Feedback</strong></h2><p>Participants described fatigue, reliability, speed, and clinical usefulness.</p></article>
-    </section>
-
-    <section class="case-panel">
-      <p>The results challenged our assumptions. The foot pedal produced the strongest overall experience, while double-wink was the fastest individual selection technique. But the same wink interaction also increased mental demand and exposed hardware detection instability.</p>
-    </section>
-
-    <section class="case-section two-column metric-section">
-      <div class="metric-card">
-        <strong>74.69</strong>
-        <span>Foot Pedal SUS</span>
-        <p>The highest usability score among the evaluated selection methods.</p>
-      </div>
-      <div class="metric-card">
-        <strong>1.85s</strong>
-        <span>Wink Selection Speed</span>
-        <p>Average per-action selection time for double-wink, the fastest eye-only method.</p>
-      </div>
-    </section>
-
-    <section class="case-section two-column">
-      <div class="case-copy">
-        <h2>Framing the Challenge: <strong>Reliability Over Novelty</strong></h2>
-        <p>Medical professionals were significantly more critical of temporal delays and system errors than laypeople. In this context, UI friction is not just annoying; it can threaten procedure flow.</p>
-        <p>Asymmetric facial gestures such as winking were fast, but caused higher mental demand and were prone to detection errors. Some participants reported that the system interpreted too much input as blinking.</p>
-      </div>
-      <div class="case-copy">
-        <h2>Design Direction: <strong>Bridge Hardware Certainty and Gaze Freedom</strong></h2>
-        <p>The challenge became bridging the mechanical reliability of a foot pedal with the hardware-free convenience of gaze-only input.</p>
-        <p>Dwell-based selection was slow, but dependable. The interaction framework needed to support multimodal input, using the foot pedal for primary selection while keeping dwell time as a sterile fallback when mobility was restricted.</p>
-      </div>
-      <img class="full-span" src="../../assets/ar/Trade-Off Matrix.png" alt="Trade-Off Matrix" width="3962" height="392" loading="lazy" />
-    </section>
-
-    <section class="principle-grid">
-      <article class="principle-card">
-        <div class="principle-icon">01</div>
-        <h2><strong>Zero False Positives</strong></h2>
-        <p>In surgery, an accidental selection is more dangerous than a slow selection. Robustness must supersede speed.</p>
-      </article>
-      <article class="principle-card">
-        <div class="principle-icon">02</div>
-        <h2><strong>Low Physical Fatigue</strong></h2>
-        <p>Interaction must avoid strenuous head movement and unnatural facial gestures during long procedures.</p>
-      </article>
-      <article class="principle-card">
-        <div class="principle-icon">03</div>
-        <h2><strong>Clear Feedback</strong></h2>
-        <p>Users need visible hover states, reticle feedback, and audio confirmation to trust invisible gaze tracking.</p>
-      </article>
-    </section>
-
-    <section class="case-section three-column-center">
-      <div class="case-copy">
-        <h2>Design Exploration: <strong>A Controlled Alignment Interface</strong></h2>
-        <p>We designed a point-and-select 3D alignment task to isolate selection technique performance from navigation complexity. The interface used a movable red 3D object that had to be aligned with a white target object initially spaced 6 cm apart.</p>
-        <p>Users controlled movement along X, Y, and Z axes through directional buttons arranged in a cross pattern.</p>
-      </div>
-      <video controls autoplay loop muted playsinline loading="lazy" width="240" height="300" poster="../../assets/ar/AR Interface Design.poster.webp" aria-label="AR Interface Design" src="../../assets/ar/AR Interface Design.mp4"></video>
-      <div class="case-copy">
-        <h2>Visual Feedback: <strong>Reticle, Hover, Chime</strong></h2>
-        <p>Directional controls were placed in semi-transparent blue and purple containers with high-contrast white iconography. A small white circular reticle continuously showed the user's estimated gaze position.</p>
-        <p>When gaze intersected with a button, the container highlighted. Each successful selection moved the 3D object by 1 cm and played a distinct chime.</p>
-      </div>
-    </section>
-
-    <section class="pipeline-grid">
-      <article class="pipeline-card"><span>1</span><h2><strong>Targeting</strong></h2><p>User moves their eyes to position the white reticle over a directional button.</p></article>
-      <article class="pipeline-card"><span>2</span><h2><strong>Hover State</strong></h2><p>The button highlights to confirm that the system recognizes the user's gaze.</p></article>
-      <article class="pipeline-card"><span>3</span><h2><strong>Trigger</strong></h2><p>User performs a double-wink, double-blink, dwell, or foot press to activate selection.</p></article>
-      <article class="pipeline-card"><span>4</span><h2><strong>Retry</strong></h2><p>When hardware misinterprets a blink or wink, the user repeats the selection.</p></article>
-      <article class="pipeline-card"><span>5</span><h2><strong>Confirm</strong></h2><p>The object moves 1 cm and a chime confirms that the action succeeded.</p></article>
-    </section>
-
-    <section class="case-panel result-panel">
-      <h2>The Solution: <strong>A Testable Multimodal AR Selection Framework</strong></h2>
-      <p>The final prototype integrated all four selection modalities into one standardized interface. By keeping the visual layout and task mechanics constant, the study isolated the input method as the primary variable.</p>
-      <div class="result-grid">
-        <div class="result-media"><img src="../../assets/ar/Interaction Flow.png" alt="Interaction Flow" width="2869" height="3244" loading="lazy" /></div>
-      </div>
-    </section>
-
-    <section class="case-section two-column metric-section">
-      <div class="metric-card">
-        <strong>25.43s</strong>
-        <span>Foot Pedal Task Time</span>
-        <p>Average total task completion time, significantly outperforming dwell time.</p>
-      </div>
-      <div class="metric-card">
-        <strong>60.54s</strong>
-        <span>Dwell Task Time</span>
-        <p>Average total completion time for the reliable but slower 2-second dwell method.</p>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-copy">
-        <h2>Impact &amp; Results: <strong>Definitive Benchmarks for Sterile AR Input</strong></h2>
-        <p>The foot pedal emerged as the superior method for overall usability, with a SUS score of 74.69, the lowest frustration rating, and the fastest total task completion time at 25.43 seconds.</p>
-        <p>Eye-only methods revealed a more nuanced trade-off. Double-wink achieved the fastest per-selection speed at 1.85 seconds, but tracking inaccuracies and false positives stretched total task time to 30.53 seconds and increased mental demand.</p>
-        <p>The study proved that 100% hands-free AR navigation is feasible, but the optimal selection trigger depends heavily on context, hardware reliability, and the clinical tolerance for false positives.</p>
-      </div>
-    </section>
-
-    <section class="case-section two-column">
-      <div class="case-copy">
-        <h2>Reflection: <strong>Mechanical Reliability Still Matters</strong></h2>
-        <p>The main takeaway was the difference in technology tolerance between domains. Designing for laypeople allows a margin of error that medical professionals working under cognitive load cannot accept.</p>
-        <p>In surgical UI design, mechanical reliability often beats theoretical interaction speed. Robust, low-fatigue fallbacks are more valuable than novel but fragile input modalities.</p>
-      </div>
-      <div class="case-copy">
-        <h2>Next Steps: <strong>Adaptive and Predictive Input</strong></h2>
-        <p>Future iterations could explore adaptive dwell times that respond to cognitive load and task phase.</p>
-        <p>AI-based predictive tracking could also smooth noisy blink and wink data, potentially helping eye-only techniques approach the foot pedal's reliability. Longitudinal studies are needed to measure visual fatigue over multi-hour surgical procedures.</p>
-      </div>
+      <p><strong>Key insight:</strong> In high-stakes environments, a stable UI matters more than spatial immersion. Users prefer a static, reliable reference over an overlay that jitters or misaligns.</p>
     </section>
 
     <section class="contact project-contact" id="about" aria-label="Contact">

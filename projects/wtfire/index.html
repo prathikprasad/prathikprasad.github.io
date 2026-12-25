@@ -37,43 +37,70 @@
 
   <main id="top" class="case-study">
     <section class="case-panel case-hero case-hero-badge city-hero-badge">
-      <div>
-        <p class="case-kicker">Mixed Reality Game, May 2025</p>
-        <h1>WTFire?!: throw your stress into a campfire in your room</h1>
-      </div>
+      <h1>WTFire?!: throw your stress into a campfire in your room</h1>
       <div class="case-hero-actions">
         <a class="case-link" href="https://wtfire.vercel.app" target="_blank" rel="noreferrer">Play on Meta Quest</a>
       </div>
     </section>
 
+    <section class="case-panel case-intro">
+      <p class="case-kicker">Like smashing a PC, minus the PC. A virtual campfire appears on your real floor. Grab the objects floating around you, throw them in, and each one does something unexpected while your stress meter drains.</p>
+    </section>
+
     <section class="case-section">
-      <div class="case-copy">
-        <h2><strong>Short Summary</strong></h2>
-        <p>Like smashing a PC, minus the PC. A virtual campfire appears on your real floor. Grab the objects floating around you, throw them in, and each one does something unexpected while your stress meter drains.</p>
+      <div class="case-overview">
+        <div class="case-meta-grid" aria-label="Project facts">
+          <div><p><strong>Role</strong><br />Concept and development, team of four</p></div>
+          <div><p><strong>When</strong><br />May 2025</p></div>
+          <div><p><strong>Where</strong><br />2-day WebXR workshop</p></div>
+          <div><p><strong>Tools</strong><br />Meta Quest 3, WebXR, Three.js, <a href="https://iwsdk.dev" target="_blank" rel="noreferrer">Meta IWSDK</a></p></div>
+        </div>
+        <div class="scene" role="img" aria-label="Animation: an alarm clock and an email are thrown into a campfire, the flames flare up and the stress meter drains."><img class="scene-img" src="../../assets/scenes/wtfire.svg" alt="" width="320" height="200" /></div>
       </div>
-      <div class="case-meta-grid" aria-label="Project facts">
-        <div><p><strong>Role</strong><br />Concept and development</p></div>
-        <div><p><strong>Context</strong><br />2-day WebXR workshop, team of 4</p></div>
-        <div><p><strong>Platform</strong><br />Meta Quest 3, mixed reality in the browser, no install</p></div>
-        <div><p><strong>Tools</strong><br />WebXR, Three.js, <a href="https://iwsdk.dev" target="_blank" rel="noreferrer">Meta IWSDK</a></p></div>
-      </div>
+      <nav class="case-toc" aria-label="On this page">
+        <a class="case-link" href="#problem">Problem</a>
+        <a class="case-link" href="#process">Process</a>
+        <a class="case-link" href="#solution">Solution</a>
+        <a class="case-link" href="#result">Result</a>
+      </nav>
+    </section>
+
+    <section class="case-section">
       <div class="case-media-grid city-intro-grid">
         <div class="wtfire-clip"><video controls autoplay loop muted playsinline width="768" height="432" poster="../../assets/wtfire/throw-fireworks.poster.webp" aria-label="Grabbing a puzzle cube and throwing it into the fire, which bursts into fireworks of tiny cubes" src="../../assets/wtfire/throw-fireworks.mp4"></video><img class="wtfire-object" src="../../assets/wtfire/objects/puzzle-cube.png" alt="Puzzle cube" width="160" height="160" loading="lazy" /></div>
         <img src="../../assets/wtfire/overview.webp" alt="The campfire in a room with all the throwable objects floating around it" width="768" height="432" />
       </div>
     </section>
 
+    <h2 class="case-part" id="problem">Problem</h2>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <p>Smashing a PC lets off stress, but it costs you the PC. We wanted the same feeling without breaking anything.</p>
+      </div>
+    </section>
+
+    <h2 class="case-part" id="process">Process</h2>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <p>Built in two days as a team of four, then rebuilt on Meta's Immersive Web SDK.</p>
+      </div>
+    </section>
+
+    <h2 class="case-part" id="solution">Solution</h2>
+
     <section class="pipeline-grid">
-      <article class="pipeline-card"><span>1</span><h2><strong>Grab</strong></h2><p>Squeeze to grab what's in reach, or pull it to you with the trigger.</p></article>
-      <article class="pipeline-card"><span>2</span><h2><strong>Throw</strong></h2><p>Real physics: it arcs, bounces off your furniture, lands in the fire.</p></article>
-      <article class="pipeline-card"><span>3</span><h2><strong>Surprise</strong></h2><p>27 objects, 27 different reactions.</p></article>
-      <article class="pipeline-card"><span>4</span><h2><strong>Relax</strong></h2><p>Every burn drains the stress meter. At zero the fire turns calm blue.</p></article>
-      <article class="pipeline-card"><span>5</span><h2><strong>Interrupted</strong></h2><p>Someone walks in and yells. Stress goes back up.</p></article>
+      <article class="pipeline-card"><span>1</span><h3><strong>Grab</strong></h3><p>Squeeze to grab what's in reach, or pull it to you with the trigger.</p></article>
+      <article class="pipeline-card"><span>2</span><h3><strong>Throw</strong></h3><p>Real physics: it arcs, bounces off your furniture, lands in the fire.</p></article>
+      <article class="pipeline-card"><span>3</span><h3><strong>Surprise</strong></h3><p>27 objects, 27 different reactions.</p></article>
+      <article class="pipeline-card"><span>4</span><h3><strong>Relax</strong></h3><p>Every burn drains the stress meter. At zero the fire turns calm blue.</p></article>
+      <article class="pipeline-card"><span>5</span><h3><strong>Interrupted</strong></h3><p>Someone walks in and yells. Stress goes back up.</p></article>
     </section>
 
     <section class="case-section">
       <div class="case-copy">
-        <h2><strong>What Happens When You Burn It</strong></h2>
+        <h3><strong>What Happens When You Burn It</strong></h3>
       </div>
       <div class="case-image-strip city-visual-grid wtfire-visual-grid">
         <figure class="case-figure"><div class="wtfire-clip"><video controls autoplay loop muted playsinline loading="lazy" width="768" height="432" poster="../../assets/wtfire/lightning.poster.webp" aria-label="A battery burns and the fire shoots lightning bolts at the objects" src="../../assets/wtfire/lightning.mp4"></video><img class="wtfire-object" src="../../assets/wtfire/objects/battery.png" alt="Battery" width="160" height="160" loading="lazy" /></div><figcaption>Battery: the fire shoots lightning.</figcaption></figure>
@@ -87,10 +114,12 @@
       </div>
     </section>
 
-    <section class="case-panel result-panel">
-      <h2><strong>Outcome</strong></h2>
-      <p>Built in two days as a team of four, then rebuilt on Meta's Immersive Web SDK with 27 objects, physics throwing and room-aware surfaces. It runs straight from the Quest browser.</p>
-      <a class="case-link" href="https://wtfire.vercel.app" target="_blank" rel="noreferrer">Play on Meta Quest</a>
+    <h2 class="case-part" id="result">Result</h2>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <p>27 objects, physics throwing and room-aware surfaces. It runs straight from the Quest browser, with no install.</p>
+      </div>
     </section>
 
     <section class="contact project-contact" id="about" aria-label="Contact">

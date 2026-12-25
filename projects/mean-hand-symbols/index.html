@@ -38,18 +38,34 @@
 
   <main id="top" class="case-study">
     <section class="case-panel case-hero">
-      <p class="case-kicker">2026 &middot; Experimental type system</p>
       <h1>Mean Hand Symbols</h1>
+    </section>
+
+    <section class="case-panel case-intro">
+      <p class="case-kicker">A mathematical symbol system written by no single hand. Mean Hand Symbols turns thousands of handwritten samples into one coherent visual language. Instead of choosing a single writer's style, the system reveals the forms people share.</p>
+    </section>
+
+    <section class="case-section">
+      <div class="case-overview">
+        <div class="case-meta-grid" aria-label="Project facts">
+          <div><p><strong>Role</strong><br />UX designer and developer</p></div>
+          <div><p><strong>When</strong><br />2026</p></div>
+          <div><p><strong>Where</strong><br />Independent project, an experimental type system</p></div>
+          <div><p><strong>Tools</strong><br />Python, NumPy, Pillow, fontTools, HTML, CSS, JavaScript</p></div>
+        </div>
+        <div class="scene" role="img" aria-label="Animation: four people write the letter mu by hand, and their versions merge into one shared form."><img class="scene-img" src="../../assets/scenes/mean-hand-symbols.svg" alt="" width="320" height="200" /></div>
+      </div>
+      <nav class="case-toc" aria-label="On this page">
+        <a class="case-link" href="#problem">Problem</a>
+        <a class="case-link" href="#process">Process</a>
+        <a class="case-link" href="#solution">Solution</a>
+        <a class="case-link" href="#result">Result</a>
+      </nav>
     </section>
 
     <section class="case-panel">
       <p class="font-specimen" aria-label="Mathematical symbol specimen">μ = Σx / n<br />σ² = Σ(x - μ)² / n</p>
       <p class="font-specimen-label">Collective handwriting &middot; nine levels of consensus</p>
-    </section>
-
-    <section class="case-section two-column">
-      <div class="case-copy"><h2><strong>A mathematical symbol system written by no single hand.</strong></h2></div>
-      <div class="case-copy"><p>Mean Hand Symbols turns thousands of handwritten samples into one coherent visual language. Instead of choosing a single writer's style, the system reveals the forms people share.</p></div>
     </section>
 
     <section class="case-section">
@@ -65,16 +81,16 @@
         <div class="metric-card"><strong>396 × 9</strong><span>Editable glyph layers</span></div>
       </div>
       <div class="font-meta" aria-label="Project metadata">
-        <div><p><strong>Role</strong><br />Independent UX designer and developer</p></div>
         <div><p><strong>Focus</strong><br />Visual systems, data-driven typography, interaction design</p></div>
-        <div><p><strong>Tools</strong><br />Python, NumPy, Pillow, fontTools, HTML, CSS, JavaScript</p></div>
         <div><p><strong>Outputs</strong><br />Webfonts, layered SVGs, probability maps, specimens, interactive gallery</p></div>
       </div>
     </section>
 
+    <h2 class="case-part" id="problem">Problem</h2>
+
     <section class="case-section">
       <div class="case-copy">
-        <h2><strong>How can many inconsistent marks become one legible system?</strong></h2>
+        <h3><strong>How can many inconsistent marks become one legible system?</strong></h3>
         <p>Handwritten symbols vary in angle, scale, proportion, and stroke order. Averaging them can create a blur rather than a useful glyph. The challenge was to preserve the character of collective handwriting while making every symbol consistent enough to compare, typeset, and reuse.</p>
         <p>Align samples without distorting proportions. Preserve meaningful stroke boundaries. Keep fragile marks visible in lighter weights. Fill gaps across the character set. Maintain one clear order across every output.</p>
       </div>
@@ -108,37 +124,40 @@
       </div>
     </section>
 
+    <h2 class="case-part" id="process">Process</h2>
+
     <section class="case-section">
-      <div class="case-copy"><h2><strong>One pipeline, four transformations</strong></h2></div>
+      <div class="case-copy"><h3><strong>One pipeline, four transformations</strong></h3></div>
     </section>
+
     <section class="pipeline-grid font-process" aria-label="Visual pipeline">
-      <article class="pipeline-card"><span>1</span><div class="process-visual"><div class="sample-stack"><img src="process/mu-samples/v2-02791.png" alt="Original mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02792.png" alt="Aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02793.png" alt="Centered mu sample" width="32" height="32" loading="lazy" /></div></div><h2><strong>Normalize</strong></h2><p>Each sample is cropped, scaled without changing its proportions, and centered on the same canvas.</p></article>
-      <article class="pipeline-card"><span>2</span><div class="process-visual"><div class="sample-overlay"><img src="process/mu-samples/v2-02791.png" alt="First aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02792.png" alt="Second aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02793.png" alt="Third aligned mu sample" width="32" height="32" loading="lazy" /></div></div><h2><strong>Aggregate</strong></h2><p>Aligned samples form a probability map. Darker areas show where writers placed ink most consistently.</p></article>
-      <article class="pipeline-card"><span>3</span><div class="process-visual"><div class="sample-stack"><img src="process/mu-black.png" alt="Black mu" width="32" height="32" loading="lazy" /><img src="process/mu-regular.png" alt="Regular mu" width="32" height="32" loading="lazy" /><img src="process/mu-thin.png" alt="Thin mu" width="32" height="32" loading="lazy" /></div></div><h2><strong>Threshold</strong></h2><p>Black retains more variation, while Thin keeps only the strongest agreement.</p></article>
-      <article class="pipeline-card"><span>4</span><div class="process-visual"><img src="process/mu-layered.svg" alt="Layered vector drawing of mu" width="856" height="112" loading="lazy" /></div><h2><strong>Vectorize</strong></h2><p>The final forms become editable paths with a named layer for every weight.</p></article>
+      <article class="pipeline-card"><span>1</span><div class="process-visual"><div class="sample-stack"><img src="process/mu-samples/v2-02791.png" alt="Original mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02792.png" alt="Aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02793.png" alt="Centered mu sample" width="32" height="32" loading="lazy" /></div></div><h3><strong>Normalize</strong></h3><p>Each sample is cropped, scaled without changing its proportions, and centered on the same canvas.</p></article>
+      <article class="pipeline-card"><span>2</span><div class="process-visual"><div class="sample-overlay"><img src="process/mu-samples/v2-02791.png" alt="First aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02792.png" alt="Second aligned mu sample" width="32" height="32" loading="lazy" /><img src="process/mu-samples/v2-02793.png" alt="Third aligned mu sample" width="32" height="32" loading="lazy" /></div></div><h3><strong>Aggregate</strong></h3><p>Aligned samples form a probability map. Darker areas show where writers placed ink most consistently.</p></article>
+      <article class="pipeline-card"><span>3</span><div class="process-visual"><div class="sample-stack"><img src="process/mu-black.png" alt="Black mu" width="32" height="32" loading="lazy" /><img src="process/mu-regular.png" alt="Regular mu" width="32" height="32" loading="lazy" /><img src="process/mu-thin.png" alt="Thin mu" width="32" height="32" loading="lazy" /></div></div><h3><strong>Threshold</strong></h3><p>Black retains more variation, while Thin keeps only the strongest agreement.</p></article>
+      <article class="pipeline-card"><span>4</span><div class="process-visual"><img src="process/mu-layered.svg" alt="Layered vector drawing of mu" width="856" height="112" loading="lazy" /></div><h3><strong>Vectorize</strong></h3><p>The final forms become editable paths with a named layer for every weight.</p></article>
     </section>
 
     <section class="case-section">
-      <div class="case-copy"><h2><strong>Rules that kept the system coherent</strong></h2></div>
+      <div class="case-copy"><h3><strong>Rules that kept the system coherent</strong></h3></div>
       <div class="font-decisions">
-        <article class="font-decision"><h3>Anchor the visual language</h3><p>HASYv2 establishes the core appearance for mathematical symbols, letters, numbers, and punctuation.</p></article>
-        <article class="font-decision"><h3>Treat weight as consensus</h3><p>The weights show how much agreement is needed for a mark to remain, rather than imitating conventional stroke expansion.</p></article>
-        <article class="font-decision"><h3>Keep fragile marks visible</h3><p>Small punctuation and umlaut dots use adjusted thresholds so lighter forms remain recognizable.</p></article>
+        <article class="font-decision"><h4>Anchor the visual language</h4><p>HASYv2 establishes the core appearance for mathematical symbols, letters, numbers, and punctuation.</p></article>
+        <article class="font-decision"><h4>Treat weight as consensus</h4><p>The weights show how much agreement is needed for a mark to remain, rather than imitating conventional stroke expansion.</p></article>
+        <article class="font-decision"><h4>Keep fragile marks visible</h4><p>Small punctuation and umlaut dots use adjusted thresholds so lighter forms remain recognizable.</p></article>
       </div>
     </section>
 
     <section class="case-section">
       <div class="case-copy">
-        <h2><strong>Filling gaps without breaking the visual language</strong></h2>
+        <h3><strong>Filling gaps without breaking the visual language</strong></h3>
         <p>UJI Pen Characters v2 adds punctuation and Latin forms missing from the main source. Its pen strokes pass through the same alignment and averaging system so every addition belongs to the same family.</p>
       </div>
       <div class="font-source-grid">
-        <article class="font-source-card"><h3>HASYv2</h3><p>Mathematical symbols, letters, numbers, and established punctuation.</p></article>
-        <article class="font-source-card"><h3>Supplemental symbols</h3><p>Ten missing classes, including <code>!</code> <code>,</code> <code>(</code> <code>)</code>.</p></article>
-        <article class="font-source-card"><h3>UJI Pen Characters v2</h3><p><code>? . ; : ' &quot; @ ¿ ¡ €</code> plus <code>t Ü ü</code>.</p></article>
+        <article class="font-source-card"><h4>HASYv2</h4><p>Mathematical symbols, letters, numbers, and established punctuation.</p></article>
+        <article class="font-source-card"><h4>Supplemental symbols</h4><p>Ten missing classes, including <code>!</code> <code>,</code> <code>(</code> <code>)</code>.</p></article>
+        <article class="font-source-card"><h4>UJI Pen Characters v2</h4><p><code>? . ; : ' &quot; @ ¿ ¡ €</code> plus <code>t Ü ü</code>.</p></article>
       </div>
       <div class="case-copy">
-        <h2><strong>Building new glyphs from two sources</strong></h2>
+        <h3><strong>Building new glyphs from two sources</strong></h3>
         <p>Umlaut strokes from UJI are placed above HASYv2 letter forms to create <code>Ä ä Ö ö</code> while keeping the family visually consistent.</p>
         <p class="font-equation">HASY letter form + UJI umlaut strokes = derived glyph</p>
       </div>
@@ -166,9 +185,11 @@
       </div>
     </section>
 
+    <h2 class="case-part" id="solution">Solution</h2>
+
     <section class="case-section" id="weights">
       <div class="case-copy">
-        <h2><strong>From accumulated variation to shared structure</strong></h2>
+        <h3><strong>From accumulated variation to shared structure</strong></h3>
         <p>The same probability map drives every weight. Black includes more individual variation; lighter weights represent the strokes shared most consistently. The numbers follow the standard CSS scale, from 900 Black to 100 Thin.</p>
       </div>
       <div class="weight-tabs" role="group" aria-label="Choose a weight sheet">
@@ -188,7 +209,7 @@
     </section>
 
     <section class="case-panel result-panel" id="tester">
-      <h2><strong>Test the complete character set</strong></h2>
+      <h3><strong>Test the complete character set</strong></h3>
       <p>Switch between all nine weights, change the scale, and type directly with the symbol family.</p>
       <div class="font-tester-controls">
         <label>Weight
@@ -205,20 +226,22 @@
 √∞ ∑ ∫ cos sin log lim</textarea>
     </section>
 
-    <section class="case-section">
-      <div class="case-copy">
-        <h2><strong>A system that can be inspected, tested, and reused</strong></h2>
-        <p>The same source data now powers webfonts, complete character sheets, layered glyphs, bitmap specimens, and an interactive gallery. Clear source rules and automated checks keep the system consistent as it grows.</p>
-        <p>Stable character mappings support digital use. Matching sheet order makes weights easy to compare. Layered vectors remain editable. Reports track sources, sample coverage, and generated assets.</p>
-        <h2><strong>What this project changed in my design practice</strong></h2>
-        <p>The project reframed consistency as a system of rules rather than a single visual style. Designing the alignment, source logic, and checks was as important as shaping the final forms. The result is both a type system and a transparent way to turn uncertain data into a reliable interface asset.</p>
-      </div>
-    </section>
-
     <section class="case-panel result-panel">
-      <h2><strong>Explore all 396 characters</strong></h2>
+      <h3><strong>Explore all 396 characters</strong></h3>
       <p>Compare probability means with all nine weights, filter by source, and inspect the character system individually or by category.</p>
       <p><a href="gallery.html" target="_blank" rel="noreferrer"><strong>Open the interactive gallery →</strong></a></p>
+    </section>
+
+    <h2 class="case-part" id="result">Result</h2>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <h3><strong>A system that can be inspected, tested, and reused</strong></h3>
+        <p>The same source data now powers webfonts, complete character sheets, layered glyphs, bitmap specimens, and an interactive gallery. Clear source rules and automated checks keep the system consistent as it grows.</p>
+        <p>Stable character mappings support digital use. Matching sheet order makes weights easy to compare. Layered vectors remain editable. Reports track sources, sample coverage, and generated assets.</p>
+        <h3><strong>What this project changed in my design practice</strong></h3>
+        <p>The project reframed consistency as a system of rules rather than a single visual style. Designing the alignment, source logic, and checks was as important as shaping the final forms. The result is both a type system and a transparent way to turn uncertain data into a reliable interface asset.</p>
+      </div>
     </section>
 
     <section class="contact project-contact" id="about" aria-label="Contact">

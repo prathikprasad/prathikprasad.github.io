@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found, Prathik Prasad</title>
+  <script>
+    // Old project addresses that are still printed in CVs. GitHub Pages serves this file for any unknown path.
+    const moved = {
+      'master-project-vr': 'vr-rehab',
+      'hack-bay-24': 'hackbay',
+      'bmw-innovation-challenge': 'bmw',
+      'mataverse-hackathon-game': 'city-saviours',
+      'pfa-content-design': 'pfa'
+    };
+    const slug = location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
+    if (Object.hasOwn(moved, slug ?? '')) location.replace(`/projects/${moved[slug]}/`);
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="case-study">
+    <section class="case-panel case-hero">
+      <h1>This page has moved or never existed.</h1>
+    </section>
+    <section class="case-panel">
+      <p><a href="/"><u>Go to the homepage</u></a></p>
+    </section>
+  </main>
+</body>
+</html>

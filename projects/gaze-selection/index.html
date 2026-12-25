@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hands-Free Gaze-Driven Selection for Surgical AR, Prathik Prasad</title>
+  <meta name="description" content="Dwell, blink, wink, and foot pedal compared for hands-free, gaze-driven AR selection in the operating room." />
+  <meta property="og:title" content="Hands-Free Gaze-Driven Selection for Surgical AR" />
+  <meta property="og:description" content="Dwell, blink, wink, and foot pedal compared for hands-free, gaze-driven AR selection in the operating room." />
+  <meta property="og:image" content="https://prathikprasad.github.io/assets/og-preview.png" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="../../assets/favicon.png" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    // Apply the saved theme before first paint so there is no flash of the other one.
+    try { if (localStorage.getItem('theme') === 'pearl') document.documentElement.dataset.theme = 'pearl'; } catch {}
+  </script>
+</head>
+<body class="project-page">
+  <div class="cursor-wrapper" aria-hidden="true">
+    <div class="cursor"></div>
+  </div>
+
+  <header class="site-header">
+    <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
+    <a class="brand" href="../../index.html" aria-label="Prathik Prasad home">Prathik Prasad</a>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <a class="nav-pill active" href="../../index.html#work">Work</a>
+      <a class="nav-pill muted" href="../../about/">About</a>
+      <a class="linkedin" href="https://www.linkedin.com/in/prathikprasad/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+        <img src="../../assets/linkedin.svg" alt="" />
+      </a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
+      <img src="../../assets/menu-icon.png" alt="" />
+    </button>
+  </header>
+
+  <main id="top" class="case-study">
+    <section class="case-panel case-hero">
+      <h1>Evaluating Hands-Free Gaze-Driven Selection for Surgical AR</h1>
+    </section>
+
+    <section class="case-panel case-intro">
+      <p class="case-kicker">Four ways to select AR instructions without using your hands, compared with scrub nurses and laypeople.</p>
+    </section>
+
+    <section class="case-section">
+      <div class="case-overview">
+        <div class="case-meta-grid" aria-label="Project facts">
+          <div><p><strong>Role</strong><br />XR interaction designer and researcher</p></div>
+          <div><p><strong>When</strong><br />October 2024 to March 2025</p></div>
+          <div><p><strong>Where</strong><br />Research project at the <a href="https://hex-lab.io/" target="_blank" rel="noreferrer">HEX Lab</a></p></div>
+          <div><p><strong>Tools</strong><br />Magic Leap 2, Unity, MRTK</p></div>
+        </div>
+        <div class="scene" role="img" aria-label="Animation: an eye looks at an AR button, a ring fills around it, the button turns green and an object moves onto its target."><img class="scene-img" src="../../assets/scenes/gaze-selection.svg" alt="" width="320" height="200" /></div>
+      </div>
+      <nav class="case-toc" aria-label="On this page">
+        <a class="case-link" href="#problem">Problem</a>
+        <a class="case-link" href="#process">Process</a>
+        <a class="case-link" href="#solution">Solution</a>
+        <a class="case-link" href="#result">Result</a>
+      </nav>
+    </section>
+
+    <section class="case-panel publication-panel">
+      <div>
+      <p>Publication: <strong>Gaze-Based Augmented Reality Selection on the Magic Leap 2: Comparing Eye-Only and Foot-Pedal Confirmation for Scrub Nurses and Laypersons</strong></p>
+      <p>Julian Kreimeier, <strong>Prathik Prasad</strong>, Dirk Müller, Felix Merkl, Julia Högl, Sebastian Andreß, Rüdiger von Eisenhart-Rothe, Daniel Roth</p>
+      <p><strong>EuroXR 2026, Springer</strong>, pp. 309-323 &middot; <a href="https://doi.org/10.1007/978-3-032-42847-9_15" target="_blank" rel="noreferrer">DOI: 10.1007/978-3-032-42847-9_15</a></p>
+      </div>
+      <div class="publication-logos">
+        <img src="../../assets/references/euroxr2026.png" alt="EuroXR 2026 Valencia" width="140" height="41" />
+      </div>
+    </section>
+
+    <section class="case-section two-column">
+      <div class="case-copy">
+        <h2>The Next Question: <strong>How Should Sterile Users Select AR Instructions?</strong></h2>
+        <p>After building <a href="../ar/">KARVIMIO</a>, our AR guidance for assembling surgical instruments, the next challenge was interaction. Scrub nurses work with both hands and cannot touch controllers, screens, or hand-tracking buttons without breaking sterility.</p>
+        <p>Voice commands were not suitable either: operating rooms are noisy, and a recognition error can be dangerous.</p>
+      </div>
+      <div class="case-copy">
+        <h2>My Role: <strong>XR Interaction Designer &amp; Researcher</strong></h2>
+        <p>I designed, prototyped, and evaluated gaze-driven selection techniques for Magic Leap 2 using Unity and MRTK.</p>
+        <p>The goal was to compare eye-only selection with other methods and find the most precise one with the least physical and mental effort.</p>
+      </div>
+      <img class="full-span" src="../../assets/ar/The KARVIMIO Operating Room Setup.png" alt="The KARVIMIO Operating Room Setup" width="618" height="314" loading="lazy" />
+    </section>
+
+    <h2 class="case-part" id="problem">Problem</h2>
+
+    <section class="case-section two-column">
+      <div class="case-copy">
+        <h3><strong>The Midas Touch Dilemma</strong></h3>
+        <p>A gaze interface must tell the difference between looking at something and wanting to select it. Head movement and long dwell times can solve this, but they are tiring during long procedures, and even small delays disrupt the surgical flow.</p>
+      </div>
+      <div class="case-copy">
+        <h3>Baseline Trade-Offs: <strong>Foot Pedal vs. Eye-Only Input</strong></h3>
+        <p>Foot pedals are common in medicine and mechanically reliable, but they add hardware, limit mobility, and can be a tripping hazard.</p>
+        <p>Blinking and winking need no extra hardware, but they depend on the headset's sensors and can cause false positives.</p>
+      </div>
+      <img class="full-span ar-medium-image" src="../../assets/ar/Mapping the Hands-Free Constraints.webp" alt="Mapping the Hands-Free Constraints" width="2400" height="1438" loading="lazy" />
+    </section>
+
+    <section class="persona-panel">
+      <div>
+        <h3>Sarah, <strong>Scrub Nurse</strong></h3>
+        <p>Operating Room Specialist</p>
+      </div>
+      <div class="persona-details">
+        <div><p>GOALS</p><ul><li>Assemble complex surgical instruments quickly and in a sterile way.</li><li>Read manuals without breaking scrub.</li></ul></div>
+        <div><p>FRUSTRATIONS</p><ul class="minus-list"><li>Voice commands fail in the noise of the OR.</li><li>Sterility rules out tapping AR buttons by hand.</li><li>Accidental selections could skip crucial steps.</li></ul></div>
+      </div>
+    </section>
+
+    <h2 class="case-part" id="process">Process</h2>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <h3>Research &amp; Discovery: <strong>Benchmarking Four Selection Techniques</strong></h3>
+        <p>32 participants, 16 professional scrub nurses and 16 laypeople, tested four selection techniques: 2-second dwell, double blink, double wink, and a foot pedal as the baseline. The order was balanced with a Latin-square design.</p>
+        <p>We logged task time and selection time, and collected NASA-TLX, SUS, and UEQ ratings. Recordings with data errors were excluded from the published analysis.</p>
+      </div>
+    </section>
+
+    <section class="pipeline-grid">
+      <article class="pipeline-card"><span>1</span><h3><strong>Consent &amp; Setup</strong></h3><p>Participants filled in a survey, got used to the Magic Leap 2, and calibrated the eye tracking.</p></article>
+      <article class="pipeline-card"><span>2</span><h3><strong>Tutorial</strong></h3><p>Users practiced each technique five times.</p></article>
+      <article class="pipeline-card"><span>3</span><h3><strong>Alignment Task</strong></h3><p>Participants aligned a 3D object along the X, Y, and Z axes while we logged the data.</p></article>
+      <article class="pipeline-card"><span>4</span><h3><strong>Questionnaires</strong></h3><p>NASA-TLX, SUS, and UEQ measured workload, usability, and experience.</p></article>
+      <article class="pipeline-card"><span>5</span><h3><strong>Feedback</strong></h3><p>Participants described fatigue, reliability, speed, and clinical usefulness.</p></article>
+    </section>
+
+    <section class="case-panel">
+      <p>The results challenged our assumptions. The foot pedal gave the best overall experience. Double wink was the fastest single selection, but it was more mentally demanding and not always detected reliably.</p>
+    </section>
+
+    <section class="case-section two-column">
+      <div class="case-copy">
+        <h3>Framing the Challenge: <strong>Reliability Over Novelty</strong></h3>
+        <p>Medical professionals were significantly more critical of delays and errors than laypeople. For them, friction in the UI can disrupt the procedure.</p>
+        <p>Some participants said the system interpreted too much as blinking.</p>
+      </div>
+      <div class="case-copy">
+        <h3>Design Direction: <strong>Bridge Hardware Certainty and Gaze Freedom</strong></h3>
+        <p>The challenge was to combine the reliability of a foot pedal with the freedom of gaze-only input. The design supports both: the foot pedal for primary selection, and slow but dependable dwell as a sterile fallback when mobility is restricted.</p>
+      </div>
+      <img class="full-span" src="../../assets/ar/Trade-Off Matrix.png" alt="Trade-Off Matrix" width="3962" height="392" loading="lazy" />
+    </section>
+
+    <h2 class="case-part" id="solution">Solution</h2>
+
+    <section class="principle-grid">
+      <article class="principle-card">
+        <div class="principle-icon">01</div>
+        <h3><strong>Zero False Positives</strong></h3>
+        <p>In surgery, an accidental selection is more dangerous than a slow one. Robustness comes before speed.</p>
+      </article>
+      <article class="principle-card">
+        <div class="principle-icon">02</div>
+        <h3><strong>Low Physical Fatigue</strong></h3>
+        <p>Avoid strenuous head movement and unnatural facial gestures during long procedures.</p>
+      </article>
+      <article class="principle-card">
+        <div class="principle-icon">03</div>
+        <h3><strong>Clear Feedback</strong></h3>
+        <p>Users need hover states, a reticle, and sound to trust invisible gaze tracking.</p>
+      </article>
+    </section>
+
+    <section class="case-section three-column-center">
+      <div class="case-copy">
+        <h3>Design Exploration: <strong>A Controlled Alignment Interface</strong></h3>
+        <p>We designed a 3D alignment task that tests only the selection technique. Users moved a red 3D object onto a white target placed 6 cm away.</p>
+        <p>Directional buttons in a cross layout moved it along the X, Y, and Z axes.</p>
+      </div>
+      <video controls autoplay loop muted playsinline loading="lazy" width="240" height="300" poster="../../assets/ar/AR Interface Design.poster.webp" aria-label="AR Interface Design" src="../../assets/ar/AR Interface Design.mp4"></video>
+      <div class="case-copy">
+        <h3>Visual Feedback: <strong>Reticle, Hover, Chime</strong></h3>
+        <p>The buttons were semi-transparent blue and purple with white icons. A small white reticle showed where the user was looking.</p>
+        <p>A button lit up when the user looked at it. Each selection moved the object by 1 cm and played a chime.</p>
+      </div>
+    </section>
+
+    <section class="pipeline-grid">
+      <article class="pipeline-card"><span>1</span><h3><strong>Targeting</strong></h3><p>The user looks at a button to place the white reticle on it.</p></article>
+      <article class="pipeline-card"><span>2</span><h3><strong>Hover State</strong></h3><p>The button lights up to show that the gaze is recognized.</p></article>
+      <article class="pipeline-card"><span>3</span><h3><strong>Trigger</strong></h3><p>The user winks twice, blinks twice, dwells, or presses the pedal.</p></article>
+      <article class="pipeline-card"><span>4</span><h3><strong>Retry</strong></h3><p>If a blink or wink is misread, the user repeats it.</p></article>
+      <article class="pipeline-card"><span>5</span><h3><strong>Confirm</strong></h3><p>The object moves 1 cm and a chime confirms it.</p></article>
+    </section>
+
+    <section class="case-panel result-panel">
+      <h3><strong>A Testable Multimodal AR Selection Framework</strong></h3>
+      <p>The final prototype combined all four selection methods in one interface. The layout and task stayed the same, so only the input method changed.</p>
+      <div class="result-grid">
+        <div class="result-media"><img src="../../assets/ar/Interaction Flow.png" alt="Interaction Flow" width="2869" height="3244" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <h2 class="case-part" id="result">Result</h2>
+
+    <section class="case-section two-column metric-section">
+      <div class="metric-card">
+        <strong>74.69</strong>
+        <span>Foot Pedal SUS</span>
+        <p>The highest usability score of the four selection methods.</p>
+      </div>
+      <div class="metric-card">
+        <strong>1.85s</strong>
+        <span>Wink Selection Speed</span>
+        <p>Average time per selection for double wink, the fastest eye-only method.</p>
+      </div>
+    </section>
+
+    <section class="case-section two-column metric-section">
+      <div class="metric-card">
+        <strong>25.43s</strong>
+        <span>Foot Pedal Task Time</span>
+        <p>Average total task time, significantly faster than dwell.</p>
+      </div>
+      <div class="metric-card">
+        <strong>60.54s</strong>
+        <span>Dwell Task Time</span>
+        <p>Average total task time for the reliable but slower 2-second dwell.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-copy">
+        <h3><strong>Definitive Benchmarks for Sterile AR Input</strong></h3>
+        <p>The foot pedal was the best method overall, with the highest usability, the lowest frustration, and the fastest total task time.</p>
+        <p>Double wink was fastest per selection, but tracking errors and false positives stretched its total task time to 30.53 seconds.</p>
+        <p>The study showed that fully hands-free AR navigation is feasible. The best trigger depends on the context, the reliability of the hardware, and how many false positives are clinically acceptable.</p>
+      </div>
+    </section>
+
+    <section class="case-section two-column">
+      <div class="case-copy">
+        <h3>Reflection: <strong>Mechanical Reliability Still Matters</strong></h3>
+        <p>The main takeaway was how differently the two groups tolerate technology. Laypeople accept a margin of error that medical professionals under cognitive load cannot.</p>
+        <p>In surgical UI design, mechanical reliability often beats theoretical speed. Robust, low-effort fallbacks are worth more than novel but fragile input methods.</p>
+      </div>
+      <div class="case-copy">
+        <h3>Next Steps: <strong>Adaptive and Predictive Input</strong></h3>
+        <p>Future versions could adapt the dwell time to cognitive load and task phase.</p>
+        <p>AI-based prediction could smooth noisy blink and wink data. Longer studies are needed to measure visual fatigue over procedures that last several hours.</p>
+      </div>
+    </section>
+
+    <section class="contact project-contact" id="about" aria-label="Contact">
+      <h2>Want to work together?</h2>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:prathikp.prasad@gmail.com?subject=Contact%20via%20Portfolio">prathikp.prasad@gmail.com</a>
+    </section>
+  </main>
+
+  <script src="../../script.js"></script>
+</body>
+</html>
