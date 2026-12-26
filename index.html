@@ -26,7 +26,6 @@
   <div class="cursor-wrapper" aria-hidden="true"><div class="cursor"></div></div>
 
   <header class="site-header">
-    <button class="theme-orb" type="button" aria-pressed="false" aria-label="Pearl theme" title="Switch theme">P</button>
     <a class="brand" href="#top" aria-label="Prathik Prasad home">Prathik Prasad</a>
     <nav class="nav" id="primaryNav" aria-label="Primary">
       <a class="nav-pill active" href="#work">Work</a>
@@ -40,7 +39,6 @@
     <section class="hero" aria-label="Intro">
       <div class="hero-copy">
         <div class="hero-title-box">
-          <p class="eyebrow">XR &bull; Spatial Interaction &bull; User Experience</p>
           <h1>Prathik Prasad</h1>
           <p class="hero-role">XR Experience Designer</p>
         </div>
@@ -48,9 +46,22 @@
           <p>Designing 3D visual guidance and XR experiences that turn complexity into clarity.</p>
         </div>
       </div>
-      <img class="hero-portrait" src="assets/portrait.webp" alt="Portrait of Prathik Prasad" width="687" height="1020" />
-      <!-- Pearl theme shows this cut-out sticker instead (styles.css swaps them) -->
-      <img class="hero-portrait hero-sticker" src="assets/portrait-sticker.webp" alt="Portrait of Prathik Prasad" width="819" height="1152" />
+      <div class="hero-photo">
+        <!-- Hidden on purpose: clicking the portrait switches the theme (script.js) -->
+        <button class="theme-switch" type="button" aria-pressed="false" aria-label="Pearl theme"></button>
+        <!-- Moving portrait; reduced motion and browsers without AVIF get the still picture -->
+        <picture>
+          <source srcset="assets/portrait-still.webp" media="(prefers-reduced-motion: reduce)" />
+          <source srcset="assets/portrait-moving.avif" type="image/avif" />
+          <img class="hero-portrait" src="assets/portrait-still.webp" alt="Portrait of Prathik Prasad" width="514" height="600" />
+        </picture>
+        <!-- Pearl theme shows this cut-out sticker instead (styles.css swaps them) -->
+        <picture>
+          <source srcset="assets/portrait-sticker-still.webp" media="(prefers-reduced-motion: reduce)" />
+          <source srcset="assets/portrait-sticker-moving.avif" type="image/avif" />
+          <img class="hero-portrait hero-sticker" src="assets/portrait-sticker-still.webp" alt="Portrait of Prathik Prasad" loading="lazy" width="514" height="600" />
+        </picture>
+      </div>
     </section>
 
     <section class="logo-strip" aria-label="Featured organizations">

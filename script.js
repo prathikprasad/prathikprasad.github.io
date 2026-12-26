@@ -1,38 +1,33 @@
-// Theme orb: the "P" next to the name toggles the Pearl theme (<html data-theme="pearl">, see styles.css).
+// Theme switch: clicking the homepage portrait toggles the Pearl theme (<html data-theme="pearl">, see styles.css).
 // The choice is saved, and each page's <head> applies it before first paint.
-const themeOrb = document.querySelector('.theme-orb');
-if (themeOrb) {
-  const root = document.documentElement;
+const root = document.documentElement;
+const themeSwitch = document.querySelector('.theme-switch');
+if (themeSwitch) {
+  const sticker = document.querySelector('.hero-sticker');
   const isPearl = () => root.dataset.theme === 'pearl';
-  themeOrb.setAttribute('aria-pressed', String(isPearl()));
-  themeOrb.addEventListener('click', () => {
+  const showState = () => themeSwitch.setAttribute('aria-pressed', String(isPearl()));
+  showState();
+  // Pearl's portrait is only fetched once someone points at the switch; until it is there the plain one stays visible
+  const loadSticker = () => { sticker.loading = 'eager'; };
+  themeSwitch.addEventListener('pointerenter', loadSticker);
+  themeSwitch.addEventListener('focus', loadSticker);
+  sticker.addEventListener('load', () => root.classList.remove('sticker-loading'));
+  themeSwitch.addEventListener('click', () => {
     if (isPearl()) delete root.dataset.theme;
     else root.dataset.theme = 'pearl';
+    root.classList.toggle('sticker-loading', isPearl() && !sticker.complete);
     try { localStorage.setItem('theme', isPearl() ? 'pearl' : 'original'); } catch {}
-    themeOrb.setAttribute('aria-pressed', String(isPearl()));
+    showState();
   });
 }
-
-// Hero photo: CSS makes it exactly as tall as the two text boxes beside it; this sizes its column
-// to the width that height needs (it depends on how the text wraps, so CSS alone can't know it).
-// A ResizeObserver also catches font loading, window resizes and theme switches.
-const hero = document.querySelector('.hero');
-const heroTitle = document.querySelector('.hero-title-box');
-const heroText = document.querySelector('.hero-text-box');
-if (hero && heroTitle && heroText) {
-  const sideBySide = window.matchMedia('(min-width: 621px)');
-  const fitHeroPhoto = () => {
-    if (!sideBySide.matches) return hero.style.removeProperty('--hero-photo-w');
-    const height = heroText.getBoundingClientRect().bottom - heroTitle.getBoundingClientRect().top;
-    const width = Math.ceil(height * 687 / 1020); // portrait.webp aspect ratio
-    // ponytail: skip sub-pixel changes so a line re-wrapping can't make the observer ping-pong
-    if (Math.abs(width - parseFloat(hero.style.getPropertyValue('--hero-photo-w') || 0)) > 1) {
-      hero.style.setProperty('--hero-photo-w', `${width}px`);
-    }
-  };
-  new ResizeObserver(fitHeroPhoto).observe(document.querySelector('.hero-copy'));
-  sideBySide.addEventListener('change', fitHeroPhoto);
-}
+// The back button can restore a page as it was before the theme changed: bring it up to date
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    if (localStorage.getItem('theme') === 'pearl') root.dataset.theme = 'pearl';
+    else delete root.dataset.theme;
+  } catch {}
+});
 
 // Visitors who ask for reduced motion get the videos paused on their poster; the controls still play them.
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -82,7 +77,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.getElementById('primaryNav');
 
 if (cursorWrapper && cursor) {
-  const clickableSelector = 'a, button, [role="button"], [tabindex]:not([tabindex="-1"])';
+  const clickableSelector = 'a, button:not(.theme-switch), [role="button"], [tabindex]:not([tabindex="-1"])';
 
   window.addEventListener('pointermove', event => {
     cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
